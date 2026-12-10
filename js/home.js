@@ -43,12 +43,22 @@ function generateRequestCode() {
   return `DCF-${Math.floor(1000 + Math.random() * 9000)}`;
 }
 
-/** Genera un codice univoco verificando che non esista già in stati_richieste. */
+/**
+ * Genera un codice univoco verificando che non esista già in stati_richieste.
+ * Il controllo è best-effort: se la lettura fallisce (es. regole Firestore
+ * non ancora pubblicate) non blocca l'invio — il codice resta comunque
+ * quasi certamente univoco (1 su 9000) e la richiesta viene salvata.
+ */
 async function generateUniqueRequestCode() {
   for (let attempt = 0; attempt < 5; attempt += 1) {
     const codiceRichiesta = generateRequestCode();
-    const existing = await getDoc(doc(db, 'stati_richieste', codiceRichiesta));
-    if (!existing.exists()) return codiceRichiesta;
+    try {
+      const existing = await getDoc(doc(db, 'stati_richieste', codiceRichiesta));
+      if (!existing.exists()) return codiceRichiesta;
+    } catch (err) {
+      console.warn('Controllo univocità codice non riuscito, uso il codice generato:', err);
+      return codiceRichiesta;
+    }
   }
   throw new Error('Impossibile generare un codice univoco. Riprova.');
 }
@@ -331,14 +341,25 @@ function setupCustomBouquetForm() {
         createdAt: serverTimestamp()
       });
 
-      // Documento specchio minimo per il controllo stato pubblico del cliente
-      await setDoc(doc(db, 'stati_richieste', codiceRichiesta), {
-        codice: codiceRichiesta,
-        stato: 'in_attesa',
-        notaCliente: '',
-        createdAt: serverTimestamp(),
-        updatedAt: serverTimestamp()
-      });
+      // Documento specchio minimo per il controllo stato pubblico del cliente.
+      // Se la scrittura dello specchio fallisce (es. regole Firestore non
+      // ancora pubblicate), la richiesta è comunque salvata: mostra ugualmente
+      // il codice all'utente e registra l'errore, invece di far fallire
+      // tutto l'invio dopo che l'email è già partita.
+      try {
+        await setDoc(doc(db, 'stati_richieste', codiceRichiesta), {
+          codice: codiceRichiesta,
+          stato: 'in_attesa',
+          notaCliente: '',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp()
+        });
+      } catch (mirrorErr) {
+        console.error(
+          'Errore creazione specchio stati_richieste (verifica le regole Firestore pubblicate):',
+          mirrorErr
+        );
+      }
 
       // Reset form e anteprima
       form.reset();
