@@ -179,6 +179,96 @@ function updateKPIs() {
   document.getElementById('kpi-visits-month').textContent = monthVisits;
   document.getElementById('kpi-subscribers').textContent = subscribersCache.length;
   document.getElementById('newsletter-recipients-count').textContent = subscribersCache.length;
+  renderRequestStats();
+}
+
+function getRequestDate(req) {
+  return req.createdAt?.toDate?.() || null;
+}
+
+function renderRequestStats() {
+  const setText = (id, value) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = value;
+  };
+
+  const monthKey = new Date().toISOString().slice(0, 7);
+  const accepted = requestsCache.filter((r) => r.stato === 'accettata').length;
+  const inDiscussione = requestsCache.filter((r) => r.stato === 'in_discussione').length;
+  const refused = requestsCache.filter((r) => r.stato === 'rifiutata').length;
+  const thisMonth = requestsCache.filter((r) => {
+    const d = getRequestDate(r);
+    return d && d.toISOString().slice(0, 7) === monthKey;
+  }).length;
+  const worked = accepted + refused;
+  const rate = worked > 0 ? Math.round((accepted / worked) * 100) + '%' : '—';
+
+  setText('stat-req-total', requestsCache.length);
+  setText('stat-req-month', thisMonth);
+  setText('stat-req-accepted', accepted);
+  setText('stat-req-discussione', inDiscussione);
+  setText('stat-req-refused', refused);
+  setText('stat-req-accept-rate', rate);
+
+  // Andamento ultimi 6 mesi (richieste ricevute e accettate per mese).
+  const monthsList = document.getElementById('stat-req-months-list');
+  if (!monthsList) return;
+  const now = new Date();
+  const months = [];
+  for (let i = 5; i >= 0; i--) {
+    months.push(new Date(now.getFullYear(), now.getMonth() - i, 1).toISOString().slice(0, 7));
+  }
+  monthsList.innerHTML = months
+    .map((key) => {
+      const inMonth = requestsCache.filter((r) => {
+        const d = getRequestDate(r);
+        return d && d.toISOString().slice(0, 7) === key;
+      });
+      const acc = inMonth.filter((r) => r.stato === 'accettata').length;
+      const label = new Date(key + '-01T00:00:00').toLocaleString('it-IT', {
+        month: 'long',
+        year: 'numeric'
+      });
+      const capLabel = label.charAt(0).toUpperCase() + label.slice(1);
+      return `<li><span>${escapeHtml(capLabel)}</span><strong>${inMonth.length} richieste · ${acc} accettate</strong></li>`;
+    })
+    .join('');
+}
+
+function exportRequestsCsv() {
+  const rows = [
+    ['Codice', 'Data', 'Nome', 'Telefono', 'Stato', 'Descrizione', 'Nota per il cliente', 'Archiviata']
+  ];
+  const sorted = [...requestsCache].sort((a, b) => {
+    const da = getRequestDate(a)?.getTime() || 0;
+    const db = getRequestDate(b)?.getTime() || 0;
+    return db - da;
+  });
+  sorted.forEach((r) => {
+    const d = getRequestDate(r);
+    rows.push([
+      r.codiceRichiesta || '',
+      d ? d.toLocaleString('it-IT') : '',
+      r.nomeCliente || '',
+      r.telefono || '',
+      r.stato || '',
+      r.descrizione || '',
+      r.notaCliente || r.noteAdmin || '',
+      r.archiviata ? 'Sì' : 'No'
+    ]);
+  });
+
+  const csvContent = rows
+    .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','))
+    .join('\n');
+  const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `richieste_ditelo_con_i_fiori_${new Date().toISOString().slice(0, 10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Richieste esportate in CSV!');
 }
 
 /* ==========================================================================
@@ -1070,6 +1160,8 @@ async function loadAnalytics() {
 }
 
 function setupBackupExport() {
+  document.getElementById('export-requests-csv-btn')?.addEventListener('click', exportRequestsCsv);
+
   document.getElementById('export-backup-json-btn')?.addEventListener('click', () => {
     const backup = {
       exportedAt: new Date().toISOString(),

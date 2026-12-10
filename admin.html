@@ -360,6 +360,48 @@
             <h3 style="font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Pagine più visitate</h3>
             <ul id="stat-pages-list" class="stats-pages-list"></ul>
           </div>
+
+          <div class="admin-card-box" style="margin-top: 1.25rem;">
+            <div class="admin-panel__head">
+              <div>
+                <h3 style="font-size: 1rem; margin: 0;">Richieste "Mazzo su Misura"</h3>
+                <p style="font-size: var(--text-sm); color: var(--text-secondary); margin: 0.25rem 0 0;">Andamento ed esito delle richieste ricevute.</p>
+              </div>
+              <button type="button" class="btn btn-outline" id="export-requests-csv-btn">
+                Esporta richieste (.csv)
+              </button>
+            </div>
+
+            <div class="stats-summary-row">
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Totali</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-total">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Questo Mese</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-month">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Accettate</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-accepted">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">In Discussione</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-discussione">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Rifiutate</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-refused">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Tasso Accettazione</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-req-accept-rate">—</div>
+              </div>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Ultimi 6 mesi</h3>
+            <ul id="stat-req-months-list" class="stats-pages-list"></ul>
+          </div>
         </section>
       </div>
     </div>
@@ -502,6 +544,6 @@
     </div>
   </div>
 
-  <script type="module" src="./js/admin.js?v=20261210"></script>
+  <script type="module" src="./js/admin.js?v=20261210-2"></script>
 </body>
 </html>
