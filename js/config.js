@@ -10,9 +10,10 @@ export const SITE_CONFIG = {
   shortLocation: 'A 50 metri dall’ingresso del Cimitero Comunale',
 
   // Contatti & Indirizzo di Default (sovrascrivibili da Admin in settings/site)
-  defaultWhatsApp: '393313513535', // Formato internazionale senza + (+39 331 3513535)
-  defaultPhoneDisplay: '+39 3313513535',
-  defaultEmail: 'domenico.colandrea007@gmail.com',
+  // Contatti del proprietario Antonio
+  defaultWhatsApp: '393517515445', // Formato internazionale senza + (+39 351 751 5445)
+  defaultPhoneDisplay: '+39 351 751 5445',
+  defaultEmail: 'antoniopalumb34@gmail.com',
   defaultAddress: 'Via Torrione, 8, Monte di Procida (NA)',
   defaultHours: 'Lun – Sabato: 08:30-14:00 – 15:00-18:00',
   googleMapsUrl: 'https://maps.app.goo.gl/tB77YvkPKmyfoaxh8',

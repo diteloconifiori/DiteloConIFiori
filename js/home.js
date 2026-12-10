@@ -278,6 +278,7 @@ function setupCustomBouquetForm() {
 
     const nomeCliente = form.nomeCliente.value.trim();
     const telefono = form.telefono.value.trim();
+    const emailCliente = form.emailCliente.value.trim().toLowerCase();
     const descrizione = form.descrizione.value.trim();
 
     if (nomeCliente.length < 2) {
@@ -286,6 +287,10 @@ function setupCustomBouquetForm() {
     }
     if (telefono.replace(/\D/g, '').length < 6) {
       showFormFeedback(feedbackBox, 'Inserisci un numero WhatsApp valido per poterti ricontattare.', 'error');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailCliente)) {
+      showFormFeedback(feedbackBox, 'Inserisci un indirizzo email valido: ti invieremo lì gli aggiornamenti sullo stato.', 'error');
       return;
     }
     if (descrizione.length < 5) {
@@ -316,6 +321,7 @@ function setupCustomBouquetForm() {
             codiceRichiesta,
             nomeCliente,
             telefono,
+            emailCliente,
             descrizione,
             base64: selectedCompressedImage?.base64 || '',
             mimeType: selectedCompressedImage?.mimeType || 'image/jpeg',
@@ -337,6 +343,7 @@ function setupCustomBouquetForm() {
         codiceRichiesta,
         nomeCliente,
         telefono,
+        emailCliente,
         descrizione,
         immagineUrl: uploadedImageUrl,
         stato: 'in_attesa',

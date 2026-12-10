@@ -237,7 +237,7 @@ function renderRequestStats() {
 
 function exportRequestsCsv() {
   const rows = [
-    ['Codice', 'Data', 'Nome', 'Telefono', 'Stato', 'Descrizione', 'Nota per il cliente', 'Archiviata']
+    ['Codice', 'Data', 'Nome', 'Telefono', 'Email', 'Stato', 'Descrizione', 'Nota per il cliente', 'Archiviata']
   ];
   const sorted = [...requestsCache].sort((a, b) => {
     const da = getRequestDate(a)?.getTime() || 0;
@@ -251,6 +251,7 @@ function exportRequestsCsv() {
       d ? d.toLocaleString('it-IT') : '',
       r.nomeCliente || '',
       r.telefono || '',
+      r.emailCliente || '',
       r.stato || '',
       r.descrizione || '',
       r.notaCliente || r.noteAdmin || '',
@@ -307,6 +308,38 @@ async function loadRequests() {
  * (letto dal cliente in home) con stato e nota correnti.
  * Senza codice la richiesta è precedente a questa funzione: niente da sincronizzare.
  */
+/**
+ * Invia al cliente l'email di aggiornamento sullo stato della richiesta
+ * tramite Apps Script (azione 'notifyStatusChange'). Best-effort: se
+ * l'invio fallisce, lo stato resta comunque salvato e viene mostrato un avviso.
+ * Le richieste vecchie senza emailCliente vengono saltate in silenzio.
+ */
+async function notifyCustomerByEmail(req, stato, notaCliente) {
+  if (!req.emailCliente || !req.codiceRichiesta) return;
+  try {
+    if (!currentUser) return;
+    const idToken = await currentUser.getIdToken();
+    const res = await fetch(SITE_CONFIG.appsScriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'notifyStatusChange',
+        idToken,
+        emailCliente: req.emailCliente,
+        codiceRichiesta: req.codiceRichiesta,
+        nomeCliente: req.nomeCliente,
+        stato,
+        notaCliente: notaCliente || req.notaCliente || ''
+      })
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || 'Errore invio email aggiornamento.');
+  } catch (err) {
+    console.error('Errore notifica email cliente:', err);
+    showToast('Stato salvato, ma l’email di aggiornamento al cliente non è partita.', 'error');
+  }
+}
+
 async function syncRequestStatusMirror(req, stato, notaCliente) {
   const codice = req.codiceRichiesta;
   if (!codice) return;
@@ -346,10 +379,12 @@ function renderRequests() {
     if (searchTerm) {
       const nome = (r.nomeCliente || '').toLowerCase();
       const codice = (r.codiceRichiesta || '').toLowerCase();
+      const email = (r.emailCliente || '').toLowerCase();
       const telDigits = (r.telefono || '').replace(/\D/g, '');
       return (
         nome.includes(searchTerm) ||
         codice.includes(searchTerm) ||
+        email.includes(searchTerm) ||
         (searchDigits.length >= 3 && telDigits.includes(searchDigits))
       );
     }
@@ -413,6 +448,7 @@ function renderRequests() {
             <div class="request-card__meta">
               <strong style="font-size: 1.05rem;">${escapeHtml(req.nomeCliente)}</strong>
               <span style="font-size: var(--text-sm); color: var(--text-secondary);">${escapeHtml(req.telefono)}</span>
+              ${req.emailCliente ? `<span style="font-size: var(--text-sm); color: var(--text-secondary);">${escapeHtml(req.emailCliente)}</span>` : ''}
               ${req.codiceRichiesta ? `<span class="request-code">Codice: ${escapeHtml(req.codiceRichiesta)}</span>` : ''}
               <span class="badge ${st.cls}">${st.text}</span>
               ${isArchived ? `<span class="badge badge-surface">Archiviata</span>` : ''}
@@ -507,6 +543,7 @@ async function handleRequestAction(reqId, actionType) {
       req.notaCliente = notaCliente;
       req.noteAdmin = notaCliente;
       await syncRequestStatusMirror(req, req.stato, notaCliente);
+      await notifyCustomerByEmail(req, req.stato, notaCliente);
       showToast('Nota per il cliente salvata.');
     } catch (err) {
       console.error('Errore salvataggio nota:', err);
@@ -581,6 +618,7 @@ async function handleRequestAction(reqId, actionType) {
 
     req.stato = newStatus;
     await syncRequestStatusMirror(req, newStatus);
+    await notifyCustomerByEmail(req, newStatus, req.notaCliente || '');
     renderRequests();
     updateKPIs();
 
