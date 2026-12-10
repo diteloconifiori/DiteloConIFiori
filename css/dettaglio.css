@@ -228,4 +228,21 @@
   .detail-gallery__main {
     aspect-ratio: 1 / 1;
   }
+
+  /* Il bottone WhatsApp ("Ordina questa composizione su WhatsApp") è
+     .btn-lg a larghezza piena: con il white-space: nowrap globale di
+     .btn il testo usciva dal bottone e allargava la pagina su mobile.
+     Qui il testo può andare a capo su due righe. */
+  .detail-actions .btn {
+    white-space: normal;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  /* Titolo e descrizione non devono mai allargare la pagina
+     con parole lunghe senza spazi. */
+  .detail-info__title,
+  .detail-info__desc {
+    overflow-wrap: break-word;
+  }
 }
