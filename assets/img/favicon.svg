@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#1F3A2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ditelo con i Fiori">
+  <rect width="100" height="100" fill="#FAF8F5" stroke="none" />
+  <!-- Petali posteriori (secondo livello) -->
+  <g transform="rotate(36 50 50)">
+    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" />
+    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(72 50 50)" />
+    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(144 50 50)" />
+    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(216 50 50)" />
+    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(288 50 50)" />
+  </g>
+  <!-- Petali principali in primo piano + nervature -->
+  <g>
+    <g>
+      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
+      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+    </g>
+    <g transform="rotate(72 50 50)">
+      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
+      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+    </g>
+    <g transform="rotate(144 50 50)">
+      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
+      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+    </g>
+    <g transform="rotate(216 50 50)">
+      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
+      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+    </g>
+    <g transform="rotate(288 50 50)">
+      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
+      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+    </g>
+  </g>
+  <!-- Cerchio centrale -->
+  <circle cx="50" cy="50" r="12.5" fill="#FFFFFF" stroke-width="4.4" />
+</svg>

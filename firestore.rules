@@ -25,8 +25,10 @@ service cloud.firestore {
     // 3. Richieste Personalizzate ("Mazzo su Misura"):
     // Chiunque può inviare una nuova richiesta valida, ma solo l'admin può leggerle e gestirle
     match /richieste_personalizzate/{richiestaId} {
-      allow create: if request.resource.data.keys().hasAll(['nomeCliente', 'telefono', 'descrizione', 'stato', 'createdAt'])
+      allow create: if request.resource.data.keys().hasAll(['codiceRichiesta', 'nomeCliente', 'telefono', 'descrizione', 'stato', 'createdAt'])
                     && request.resource.data.stato == 'in_attesa'
+                    && request.resource.data.codiceRichiesta is string
+                    && request.resource.data.codiceRichiesta.matches('^DCF-[0-9]{4}$')
                     && request.resource.data.nomeCliente is string
                     && request.resource.data.nomeCliente.size() >= 2
                     && request.resource.data.nomeCliente.size() <= 80
@@ -38,6 +40,21 @@ service cloud.firestore {
                     && request.resource.data.descrizione.size() <= 1500;
 
       allow read, update, delete: if isAdmin();
+    }
+
+    // 3b. Stati Richieste (specchio minimo per il controllo stato del cliente):
+    // lettura pubblica del singolo documento tramite codice, creazione solo
+    // con stato iniziale 'in_attesa', aggiornamento/cancellazione solo admin.
+    // Non contiene dati personali: solo codice, stato, nota per il cliente e date.
+    match /stati_richieste/{codiceId} {
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if request.resource.data.keys().hasAll(['codice', 'stato', 'notaCliente', 'createdAt', 'updatedAt'])
+                    && request.resource.data.codice == codiceId
+                    && request.resource.data.codice.matches('^DCF-[0-9]{4}$')
+                    && request.resource.data.stato == 'in_attesa'
+                    && request.resource.data.notaCliente is string;
+      allow update, delete: if isAdmin();
     }
 
     // 4. Iscritti Newsletter:

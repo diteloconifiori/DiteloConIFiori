@@ -313,6 +313,31 @@
   white-space: pre-line;
 }
 
+.request-code {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-primary);
+  background-color: var(--color-primary-tint);
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-pill);
+}
+
+.request-card__note {
+  margin-top: 0.75rem;
+}
+
+.request-card__note-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+}
+
+.request-card__note-row .form-control {
+  flex: 1;
+  min-width: 0;
+}
+
 .request-card__actions {
   display: flex;
   flex-direction: column;

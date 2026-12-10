@@ -173,6 +173,7 @@ h1, h2, h3, .font-serif {
   align-items: center;
   justify-content: center;
   color: var(--color-primary);
+  background: transparent;
   flex-shrink: 0;
 }
 
