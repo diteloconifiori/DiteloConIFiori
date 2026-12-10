@@ -81,6 +81,7 @@ const FLOWER_LOGO_SVG = `
  */
 function getCurrentPageKey() {
   const path = window.location.pathname.toLowerCase();
+  if (path.includes('404')) return '404';
   if (path.includes('catalogo') || path.includes('dettaglio')) return 'catalogo';
   if (path.includes('contatti')) return 'contatti';
   return 'home';

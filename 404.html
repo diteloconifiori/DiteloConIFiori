@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pagina non trovata (404) | Ditelo con i Fiori</title>
+  <meta name="description" content="La pagina che cerchi non esiste o è stata spostata. Torna alla home di Ditelo con i Fiori o sfoglia il catalogo." />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <!-- Header & Barra Avvisi condivisi (iniettati da js/layout.js) -->
+  <div id="app-header"></div>
+
+  <main>
+    <section class="section not-found">
+      <div class="container">
+        <img
+          src="./assets/img/favicon.svg"
+          alt=""
+          aria-hidden="true"
+          class="not-found__logo"
+          width="72"
+          height="72"
+        />
+        <p class="not-found__code" aria-hidden="true">404</p>
+        <h1 class="section-title">Questa pagina non esiste più.</h1>
+        <p class="section-subtitle not-found__text">
+          Forse il link è cambiato, la pagina è stata spostata o l'indirizzo è
+          stato digitato male. Niente paura: i fiori sono tutti al loro posto.
+        </p>
+        <div class="not-found__actions">
+          <a href="./index.html" class="btn btn-primary btn-lg">Torna alla Home</a>
+          <a href="./catalogo.html" class="btn btn-outline btn-lg">Sfoglia il Catalogo</a>
+        </div>
+        <p class="not-found__help">
+          Cerchi qualcosa in particolare?
+          <a href="./contatti.html">Contattaci</a>, ti aiutiamo noi.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer condiviso (iniettato da js/layout.js) -->
+  <div id="app-footer"></div>
+
+  <script type="module" src="./js/layout.js"></script>
+</body>
+</html>
