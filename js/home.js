@@ -6,6 +6,9 @@
 
 import {
   collection,
+  doc,
+  getDoc,
+  setDoc,
   query,
   where,
   limit,
@@ -27,6 +30,111 @@ import {
 } from './utils.js';
 
 let selectedCompressedImage = null;
+
+const REQUEST_STATUS_LABELS = {
+  in_attesa: 'In attesa di valutazione',
+  in_discussione: 'In discussione — ti contatteremo su WhatsApp',
+  accettata: 'Accettata',
+  rifiutata: 'Rifiutata'
+};
+
+/** Genera un codice breve del tipo DCF-4829. */
+function generateRequestCode() {
+  return `DCF-${Math.floor(1000 + Math.random() * 9000)}`;
+}
+
+/** Genera un codice univoco verificando che non esista già in stati_richieste. */
+async function generateUniqueRequestCode() {
+  for (let attempt = 0; attempt < 5; attempt += 1) {
+    const codiceRichiesta = generateRequestCode();
+    const existing = await getDoc(doc(db, 'stati_richieste', codiceRichiesta));
+    if (!existing.exists()) return codiceRichiesta;
+  }
+  throw new Error('Impossibile generare un codice univoco. Riprova.');
+}
+
+function formatRequestDate(ts) {
+  if (!ts?.toDate) return '—';
+  return ts.toDate().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' });
+}
+
+function showRequestReceipt(codiceRichiesta) {
+  const receipt = document.getElementById('request-receipt');
+  const codeEl = document.getElementById('request-receipt-code');
+  if (!receipt || !codeEl) return;
+  codeEl.textContent = codiceRichiesta;
+  receipt.classList.remove('hidden');
+  receipt.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+/** Tasto "Copia codice" nella ricevuta. */
+function setupCopyRequestCode() {
+  const copyBtn = document.getElementById('request-copy-code-btn');
+  const codeEl = document.getElementById('request-receipt-code');
+  if (!copyBtn || !codeEl) return;
+
+  copyBtn.addEventListener('click', async () => {
+    const code = codeEl.textContent.trim();
+    if (!code || code === '—') return;
+    try {
+      await navigator.clipboard.writeText(code);
+      copyBtn.textContent = 'Copiato!';
+      setTimeout(() => { copyBtn.textContent = 'Copia codice'; }, 2000);
+    } catch {
+      // Fallback per browser senza accesso agli appunti
+      const tmp = document.createElement('textarea');
+      tmp.value = code;
+      document.body.appendChild(tmp);
+      tmp.select();
+      document.execCommand('copy');
+      tmp.remove();
+      copyBtn.textContent = 'Copiato!';
+      setTimeout(() => { copyBtn.textContent = 'Copia codice'; }, 2000);
+    }
+  });
+}
+
+/**
+ * Form "Hai già inviato una richiesta? Controlla stato":
+ * legge solo stati_richieste/{codice} (lettura pubblica, nessun dato personale).
+ */
+function setupRequestStatusCheck() {
+  const form = document.getElementById('request-status-form');
+  const input = document.getElementById('request-status-code');
+  const result = document.getElementById('request-status-result');
+  if (!form || !input || !result) return;
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const codiceRichiesta = input.value.trim().toUpperCase();
+    result.classList.remove('hidden');
+
+    if (!/^DCF-\d{4}$/.test(codiceRichiesta)) {
+      result.innerHTML = '<p>Inserisci un codice valido, ad esempio <strong>DCF-4829</strong>.</p>';
+      return;
+    }
+
+    result.innerHTML = '<p>Controllo dello stato in corso…</p>';
+    try {
+      const snap = await getDoc(doc(db, 'stati_richieste', codiceRichiesta));
+      if (!snap.exists()) {
+        result.innerHTML = `<p>Nessuna richiesta trovata con il codice <strong>${escapeHtml(codiceRichiesta)}</strong>. Controlla il codice e riprova.</p>`;
+        return;
+      }
+      const data = snap.data();
+      const label = REQUEST_STATUS_LABELS[data.stato] || data.stato;
+      const nota = data.notaCliente ? `<p class="request-status__note">${escapeHtml(data.notaCliente)}</p>` : '';
+      result.innerHTML = `
+        <p>Stato della richiesta <strong>${escapeHtml(codiceRichiesta)}</strong>: <strong>${escapeHtml(label)}</strong></p>
+        <p>Ultimo aggiornamento: ${escapeHtml(formatRequestDate(data.updatedAt))}</p>
+        ${nota}
+      `;
+    } catch (err) {
+      console.error('Errore controllo stato richiesta:', err);
+      result.innerHTML = '<p>Impossibile controllare lo stato al momento. Riprova tra qualche istante.</p>';
+    }
+  });
+}
 
 /**
  * Carica i prodotti in evidenza per la vetrina homepage.
@@ -209,8 +317,11 @@ function setupCustomBouquetForm() {
         throw new Error('Configura l’URL di Google Apps Script in js/config.js per caricare le immagini.');
       }
 
-      // Salva la richiesta su Firestore (stato iniziale: 'in_attesa')
+      // Genera il codice breve univoco (es. DCF-4829) e salva la richiesta
+      // su Firestore (stato iniziale: 'in_attesa')
+      const codiceRichiesta = await generateUniqueRequestCode();
       await addDoc(collection(db, 'richieste_personalizzate'), {
+        codiceRichiesta,
         nomeCliente,
         telefono,
         descrizione,
@@ -218,6 +329,15 @@ function setupCustomBouquetForm() {
         stato: 'in_attesa',
         noteAdmin: '',
         createdAt: serverTimestamp()
+      });
+
+      // Documento specchio minimo per il controllo stato pubblico del cliente
+      await setDoc(doc(db, 'stati_richieste', codiceRichiesta), {
+        codice: codiceRichiesta,
+        stato: 'in_attesa',
+        notaCliente: '',
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
       });
 
       // Reset form e anteprima
@@ -232,6 +352,7 @@ function setupCustomBouquetForm() {
         'Richiesta inviata! Il fioraio la valuterà al più presto e ti risponderà direttamente su WhatsApp.',
         'success'
       );
+      showRequestReceipt(codiceRichiesta);
       showToast('Richiesta inviata con successo!');
     } catch (err) {
       console.error('Errore invio richiesta personalizzata:', err);
@@ -258,4 +379,6 @@ document.addEventListener('DOMContentLoaded', () => {
   loadFeaturedProducts();
   setupPhotoUploadPreview();
   setupCustomBouquetForm();
+  setupCopyRequestCode();
+  setupRequestStatusCheck();
 });

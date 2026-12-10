@@ -131,11 +131,9 @@ function renderHeader(settings) {
             <span class="nav-wa-btn__label">Scrivici su WhatsApp</span>
           </a>
           <button type="button" class="mobile-toggle" id="mobile-menu-open" aria-label="Apri menu" aria-expanded="false">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-              <line x1="3" y1="6" x2="21" y2="6"></line>
-              <line x1="3" y1="12" x2="21" y2="12"></line>
-              <line x1="3" y1="18" x2="21" y2="18"></line>
-            </svg>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
+            <span class="hamburger-bar"></span>
           </button>
         </div>
       </div>
@@ -174,14 +172,6 @@ function renderHeader(settings) {
   setupMobileDrawer();
 }
 
-// Dentro renderHeader(settings), sostituisci il bottone #mobile-menu-open con:
-// <button type="button" class="mobile-toggle" id="mobile-menu-open" aria-label="Apri menu" aria-expanded="false">
-//   <span class="hamburger-bar"></span>
-//   <span class="hamburger-bar"></span>
-//   <span class="hamburger-bar"></span>
-// </button>
-
-// E sostituisci interamente setupMobileDrawer() con:
 function setupMobileDrawer() {
   const openBtn = document.getElementById('mobile-menu-open');
   const closeBtn = document.getElementById('mobile-menu-close');

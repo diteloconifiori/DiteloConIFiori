@@ -223,6 +223,40 @@
               Invia Richiesta al Fioraio
             </button>
           </form>
+
+          <!-- Ricevuta con codice richiesta (mostrata dopo l'invio) -->
+          <div id="request-receipt" class="request-receipt hidden" aria-live="polite">
+            <p class="request-receipt__title">Richiesta inviata!</p>
+            <p>Il tuo codice richiesta è:</p>
+            <div class="request-receipt__row">
+              <code id="request-receipt-code">—</code>
+              <button type="button" class="btn btn-outline btn-sm" id="request-copy-code-btn">Copia codice</button>
+            </div>
+            <p class="request-receipt__hint">Conservalo: ti servirà per controllare lo stato della richiesta qui sotto.</p>
+          </div>
+
+          <!-- Controllo stato richiesta già inviata -->
+          <div class="request-status">
+            <h3 class="request-status__title">Hai già inviato una richiesta? Controlla stato</h3>
+            <form id="request-status-form" novalidate>
+              <label class="form-label" for="request-status-code">Codice richiesta</label>
+              <div class="request-status__row">
+                <input
+                  class="form-control"
+                  type="text"
+                  id="request-status-code"
+                  name="codiceRichiesta"
+                  placeholder="Es. DCF-4829"
+                  maxlength="8"
+                  autocomplete="off"
+                  spellcheck="false"
+                  required
+                />
+                <button type="submit" class="btn btn-primary">Controlla stato</button>
+              </div>
+            </form>
+            <div id="request-status-result" class="request-status__result hidden" aria-live="polite"></div>
+          </div>
         </div>
       </div>
     </section>
