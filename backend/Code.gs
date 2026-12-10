@@ -8,12 +8,14 @@
 
 const CONFIG = {
   SHOP_NAME: 'Ditelo con i Fiori',
-  FLORIST_EMAIL: 'tuoindirizzo@gmail.com', // Email del fioraio per notifiche e mittente
+  // Email del fioraio (proprietario Antonio) per notifiche richieste e mittente
+  FLORIST_EMAIL: 'antoniopalumb34@gmail.com',
   ROOT_FOLDER_NAME: 'DiteloConIFiori_Media',
   REQUESTS_SUBFOLDER: 'Richieste_Clienti',
   FIREBASE_WEB_API_KEY: 'INSERISCI_LA_TUA_FIREBASE_WEB_API_KEY',
   ALLOWED_ADMIN_EMAILS: [
-    'fioraio@esempio.it' // Inserisci l'email usata in Firebase Authentication
+    'domenico.colandrea007@gmail.com',
+    'antoniopalumb34@gmail.com'
   ],
   MAX_PUBLIC_IMAGE_BYTES: 2 * 1024 * 1024, // 2 MB max per richieste pubbliche
   ALLOWED_MIME_TYPES: ['image/jpeg', 'image/png', 'image/webp']
@@ -53,6 +55,10 @@ function doPost(e) {
       case 'sendNewsletter':
         verifyAdminToken(payload.idToken);
         return handleSendNewsletter(payload);
+
+      case 'notifyStatusChange':
+        verifyAdminToken(payload.idToken);
+        return handleNotifyStatusChange(payload);
 
       default:
         return jsonResponse({ ok: false, error: 'Azione non riconosciuta: ' + action });
@@ -145,13 +151,17 @@ function handlePublicRequestUpload(payload) {
   if (payload.notifyFlorist !== false && CONFIG.FLORIST_EMAIL) {
     const nome = payload.nomeCliente || 'Cliente';
     const tel = payload.telefono || 'Non indicato';
+    const emailCliente = payload.emailCliente || 'Non indicata';
     const desc = payload.descrizione || '';
+    const codice = payload.codiceRichiesta || 'Non generato';
 
-    const subject = '🌸 Nuova richiesta mazzo su misura da ' + nome;
+    const subject = '🌸 Nuova richiesta mazzo su misura [' + codice + '] da ' + nome;
     const body =
       'Hai ricevuto una nuova richiesta personalizzata dal sito ' + CONFIG.SHOP_NAME + ':\n\n' +
+      '• Codice richiesta: ' + codice + '\n' +
       '• Cliente: ' + nome + '\n' +
       '• WhatsApp: ' + tel + '\n' +
+      '• Email cliente: ' + emailCliente + '\n' +
       '• Descrizione: ' + desc + '\n' +
       (imageUrl ? '• Foto allegata: ' + imageUrl + '\n' : '• Nessuna foto allegata\n') +
       '\nAccedi al pannello admin del sito per accettare, discutere su WhatsApp o rifiutare la richiesta.';
@@ -166,11 +176,68 @@ function handlePublicRequestUpload(payload) {
     }
   }
 
+  // Conferma di ricezione al cliente (con codice richiesta per il controllo stato)
+  if (payload.emailCliente) {
+    const codice = payload.codiceRichiesta || '';
+    const nome = payload.nomeCliente || 'Cliente';
+    try {
+      GmailApp.sendEmail(
+        payload.emailCliente,
+        '🌸 Abbiamo ricevuto la tua richiesta [' + codice + '] — ' + CONFIG.SHOP_NAME,
+        'Ciao ' + nome + ',\n\n' +
+          'grazie! Abbiamo ricevuto la tua richiesta di mazzo su misura.\n\n' +
+          '• Codice richiesta: ' + codice + '\n' +
+          '• Stato attuale: In attesa di valutazione\n\n' +
+          'Ti invieremo un aggiornamento via email ogni volta che lo stato cambia. ' +
+          'Puoi controllare lo stato in qualsiasi momento sul sito, con il codice qui sopra.\n\n' +
+          CONFIG.SHOP_NAME + ' — Via Torrione, 8, Monte di Procida (NA)',
+        { name: CONFIG.SHOP_NAME + ' — Sito Web' }
+      );
+    } catch (mailErr) {
+      Logger.log('Errore invio conferma al cliente: ' + mailErr.message);
+    }
+  }
+
   return jsonResponse({
     ok: true,
     fileId: fileId,
     url: imageUrl
   });
+}
+
+/**
+ * 1b. Notifica al cliente quando l'admin cambia lo stato di una richiesta
+ * (o salva una nota per il cliente). Chiamata dal pannello admin con idToken.
+ */
+function handleNotifyStatusChange(payload) {
+  if (!payload.emailCliente || !payload.codiceRichiesta) {
+    throw new Error('Email cliente o codice richiesta mancanti.');
+  }
+
+  const STATUS_LABELS = {
+    in_attesa: 'In attesa di valutazione',
+    in_discussione: 'In discussione — ti contatteremo su WhatsApp',
+    accettata: 'Accettata',
+    rifiutata: 'Rifiutata'
+  };
+  const statoLabel = STATUS_LABELS[payload.stato] || payload.stato;
+  const nome = payload.nomeCliente || 'Cliente';
+  const nota = payload.notaCliente ? '\n• Nota del fioraio: ' + payload.notaCliente + '\n' : '';
+
+  GmailApp.sendEmail(
+    payload.emailCliente,
+    '🌸 Aggiornamento richiesta [' + payload.codiceRichiesta + ']: ' + statoLabel + ' — ' + CONFIG.SHOP_NAME,
+    'Ciao ' + nome + ',\n\n' +
+      'la tua richiesta di mazzo su misura ha un aggiornamento:\n\n' +
+      '• Codice richiesta: ' + payload.codiceRichiesta + '\n' +
+      '• Nuovo stato: ' + statoLabel + '\n' +
+      nota +
+      '\nPuoi controllare lo stato in qualsiasi momento sul sito, con il codice qui sopra.\n\n' +
+      CONFIG.SHOP_NAME + ' — Via Torrione, 8, Monte di Procida (NA)',
+    { name: CONFIG.SHOP_NAME + ' — Sito Web' }
+  );
+
+  return jsonResponse({ ok: true, sent: true });
 }
 
 /**

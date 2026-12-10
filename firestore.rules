@@ -2,11 +2,13 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Email amministratore configurata in Firebase Authentication
+    // Email amministratore configurate in Firebase Authentication
+    // (proprietario Antonio + Domenico che gestisce il sito)
     function isAdmin() {
       return request.auth != null &&
              request.auth.token.email in [
-               'domenico.colandrea007@gmail.com'
+               'domenico.colandrea007@gmail.com',
+               'antoniopalumb34@gmail.com'
              ];
     }
 
@@ -25,7 +27,7 @@ service cloud.firestore {
     // 3. Richieste Personalizzate ("Mazzo su Misura"):
     // Chiunque può inviare una nuova richiesta valida, ma solo l'admin può leggerle e gestirle
     match /richieste_personalizzate/{richiestaId} {
-      allow create: if request.resource.data.keys().hasAll(['codiceRichiesta', 'nomeCliente', 'telefono', 'descrizione', 'stato', 'createdAt'])
+      allow create: if request.resource.data.keys().hasAll(['codiceRichiesta', 'nomeCliente', 'telefono', 'emailCliente', 'descrizione', 'stato', 'createdAt'])
                     && request.resource.data.stato == 'in_attesa'
                     && request.resource.data.codiceRichiesta is string
                     && request.resource.data.codiceRichiesta.matches('^DCF-[0-9]{4}$')
@@ -35,6 +37,10 @@ service cloud.firestore {
                     && request.resource.data.telefono is string
                     && request.resource.data.telefono.size() >= 6
                     && request.resource.data.telefono.size() <= 25
+                    && request.resource.data.emailCliente is string
+                    && request.resource.data.emailCliente.size() >= 5
+                    && request.resource.data.emailCliente.size() <= 120
+                    && request.resource.data.emailCliente.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')
                     && request.resource.data.descrizione is string
                     && request.resource.data.descrizione.size() >= 5
                     && request.resource.data.descrizione.size() <= 1500;
