@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   shortLocation: 'A 50 metri dall’ingresso del Cimitero Comunale',
 
   // Contatti & Indirizzo di Default (sovrascrivibili da Admin in settings/site)
-  defaultWhatsApp: '33135135353', // Formato internazionale senza +
+  defaultWhatsApp: '393313513535', // Formato internazionale senza + (+39 331 3513535)
   defaultPhoneDisplay: '+39 3313513535',
   defaultEmail: 'domenico.colandrea007@gmail.com',
   defaultAddress: 'Via Torrione, 71, Monte di Procida (NA)',

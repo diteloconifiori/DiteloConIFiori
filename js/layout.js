@@ -10,6 +10,7 @@ import {
   collection,
   query,
   where,
+  limit,
   getDocs,
   increment,
   serverTimestamp
@@ -309,7 +310,9 @@ function setupNewsletterForm() {
     submitBtn.textContent = 'Invio...';
 
     try {
-      const q = query(collection(db, 'iscritti'), where('email', '==', email));
+      // limit(1): le regole Firestore permettono la lettura pubblica
+      // della lista iscritti solo con limite <= 1 (controllo duplicati).
+      const q = query(collection(db, 'iscritti'), where('email', '==', email), limit(1));
       const existing = await getDocs(q);
 
       if (!existing.empty) {
