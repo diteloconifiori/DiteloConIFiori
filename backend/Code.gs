@@ -8,8 +8,8 @@
 
 const CONFIG = {
   SHOP_NAME: 'Ditelo con i Fiori',
-  // Email del fioraio (proprietario Antonio) per notifiche richieste e mittente
-  FLORIST_EMAIL: 'antoniopalumb34@gmail.com',
+  // Email per notifiche richieste: proprietario Antonio + Domenico (gestione sito) in copia
+  FLORIST_EMAIL: 'antoniopalumb34@gmail.com, domenico.colandrea007@gmail.com',
   ROOT_FOLDER_NAME: 'DiteloConIFiori_Media',
   REQUESTS_SUBFOLDER: 'Richieste_Clienti',
   FIREBASE_WEB_API_KEY: 'INSERISCI_LA_TUA_FIREBASE_WEB_API_KEY',
