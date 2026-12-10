@@ -241,9 +241,28 @@ function renderRequests() {
   const container = document.getElementById('requests-list');
   if (!container) return;
 
+  // Ricerca per nome, telefono o codice: quando c'è un testo di ricerca,
+  // cerca in tutte le richieste (qualsiasi stato, anche archiviate) e
+  // ignora il filtro per stato. Il telefono si confronta per sole cifre,
+  // così "331 3513535" o "+39 331..." trovano il numero salvato.
+  const searchTerm = (document.getElementById('admin-request-search')?.value || '')
+    .toLowerCase()
+    .trim();
+  const searchDigits = searchTerm.replace(/\D/g, '');
+
   // Vista "Archiviate": solo il registro storico. Tutte le altre viste
   // (per stato e "Tutte") nascondono di default le richieste archiviate.
   const filtered = requestsCache.filter((r) => {
+    if (searchTerm) {
+      const nome = (r.nomeCliente || '').toLowerCase();
+      const codice = (r.codiceRichiesta || '').toLowerCase();
+      const telDigits = (r.telefono || '').replace(/\D/g, '');
+      return (
+        nome.includes(searchTerm) ||
+        codice.includes(searchTerm) ||
+        (searchDigits.length >= 3 && telDigits.includes(searchDigits))
+      );
+    }
     if (activeRequestFilter === 'archiviate') return r.archiviata === true;
     if (r.archiviata) return false;
     return activeRequestFilter === 'all' ? true : r.stato === activeRequestFilter;
@@ -253,9 +272,11 @@ function renderRequests() {
     container.innerHTML = `
       <div class="empty-state">
         <p>${
-          activeRequestFilter === 'archiviate'
-            ? 'Nessuna richiesta archiviata.'
-            : 'Nessuna richiesta in questa sezione.'
+          searchTerm
+            ? `Nessuna richiesta trovata per “${escapeHtml(searchTerm)}”.`
+            : activeRequestFilter === 'archiviate'
+              ? 'Nessuna richiesta archiviata.'
+              : 'Nessuna richiesta in questa sezione.'
         }</p>
       </div>
     `;
@@ -486,6 +507,8 @@ async function handleRequestAction(reqId, actionType) {
 }
 
 function setupRequestsFilters() {
+  document.getElementById('admin-request-search')?.addEventListener('input', renderRequests);
+
   document.querySelectorAll('#requests-filter-pills .filter-pill').forEach((btn) => {
     btn.addEventListener('click', () => {
       activeRequestFilter = btn.dataset.reqStatus;
