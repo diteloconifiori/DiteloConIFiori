@@ -13,9 +13,9 @@ export const SITE_CONFIG = {
   defaultWhatsApp: '393313513535', // Formato internazionale senza + (+39 331 3513535)
   defaultPhoneDisplay: '+39 3313513535',
   defaultEmail: 'domenico.colandrea007@gmail.com',
-  defaultAddress: 'Via Torrione, 71, Monte di Procida (NA)',
+  defaultAddress: 'Via Torrione, 8, Monte di Procida (NA)',
   defaultHours: 'Lun – Sabato: 08:30-14:00 – 15:00-18:00',
-  googleMapsUrl: 'https://maps.app.goo.gl/yMdpuwDNhwi9US899',
+  googleMapsUrl: 'https://maps.app.goo.gl/tB77YvkPKmyfoaxh8',
 
   // Endpoint Google Apps Script (/exec) per Upload Drive & Newsletter Gmail
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzVH1OltRnNSP2BpfXqWaH3LY8nuLCJHj3oMMIz3NyAzMKqF1dVYLMlRabvpZ0MPyl_LA/exec',

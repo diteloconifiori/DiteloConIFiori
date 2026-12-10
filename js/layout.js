@@ -27,6 +27,7 @@ export let currentSiteSettings = {
   whatsappNumero: SITE_CONFIG.defaultWhatsApp,
   telefonoDisplay: SITE_CONFIG.defaultPhoneDisplay,
   indirizzo: SITE_CONFIG.defaultAddress,
+  googleMapsUrl: SITE_CONFIG.googleMapsUrl,
   orari: SITE_CONFIG.defaultHours,
   comuniConsegna: ['Comune principale', 'Zone limitrofe', 'Chiese e Camere Ardenti']
 };
