@@ -2,11 +2,11 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // Sostituisci con l'email amministratore configurata in Firebase Authentication
+    // Email amministratore configurata in Firebase Authentication
     function isAdmin() {
       return request.auth != null &&
              request.auth.token.email in [
-               'fioraio@esempio.it'
+               'domenico.colandrea007@gmail.com'
              ];
     }
 
