@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dove Siamo, Orari e Consegne | Ditelo con i Fiori</title>
+  <meta name="description" content="Ci trovi proprio accanto all'ingresso del Cimitero Comunale. Consulta gli orari di apertura, i contatti WhatsApp e le zone di consegna a domicilio e in chiesa." />
+  <link rel="canonical" href="./contatti.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/contatti.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <!-- Intestazione Pagina -->
+    <section class="contacts-header">
+      <div class="container">
+        <h1 class="section-title" style="margin-top: 0.65rem;">Dove Siamo e Orari</h1>
+        <p class="section-subtitle">
+          Ci trovi a pochi passi dall’ingresso principale del Cimitero Comunale, con possibilità di sosta rapida proprio davanti al negozio.
+        </p>
+      </div>
+    </section>
+
+    <!-- 3 Card Informative Principali -->
+    <section class="section" style="padding-top: 2rem;">
+      <div class="container">
+        <div class="contacts-cards">
+          <!-- Card 1: Indirizzo -->
+          <article class="contact-card">
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h2 class="contact-card__title">Indirizzo Negozio</h2>
+            <p class="contact-card__text" id="contact-address">Via del Cimitero, 12 — Comune (NA)</p>
+            <p class="contact-card__note">Punto di riferimento: lato ingresso principale Cimitero.</p>
+            <a
+              href="https://maps.google.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-outline btn-sm"
+              id="contact-maps-btn"
+              style="margin-top: auto;"
+            >
+              Apri su Google Maps →
+            </a>
+          </article>
+
+          <!-- Card 2: Orari -->
+          <article class="contact-card">
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <h2 class="contact-card__title">Orari di Apertura</h2>
+            <p class="contact-card__text" id="contact-hours">Lun – Dom: 07:30 – 19:30 (Orario continuato)</p>
+            <p class="contact-card__note">
+              Orario prolungato durante le ricorrenze (Ognissanti, Commemorazione dei Defunti, Festa della Mamma).
+            </p>
+          </article>
+
+          <!-- Card 3: Contatti Diretti -->
+          <article class="contact-card">
+            <div class="contact-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </div>
+            <h2 class="contact-card__title">Telefono e WhatsApp</h2>
+            <p class="contact-card__text">
+              <a href="tel:+393330000000" id="contact-phone-link" style="font-weight: 600; color: var(--color-primary);">
+                +39 333 000 0000
+              </a>
+            </p>
+            <p class="contact-card__note">Scrivici su WhatsApp per prenotare un mazzo o verificare la disponibilità.</p>
+            <a
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-sm"
+              id="contact-wa-btn"
+              style="margin-top: auto;"
+            >
+              Scrivici su WhatsApp
+            </a>
+          </article>
+        </div>
+
+        <!-- Sezione Mappa + Zone di Consegna -->
+        <div class="delivery-grid">
+          <div class="map-box">
+            <!-- Sostituisci src con l'embed iframe reale di Google Maps del negozio -->
+            <iframe
+              title="Mappa posizione Ditelo con i Fiori"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=14.045%2C40.795%2C14.065%2C40.805&amp;layer=mapnik"
+              loading="lazy"
+            ></iframe>
+          </div>
+
+          <div class="delivery-card">
+            <span class="badge badge-green">Consegna Rapida</span>
+            <h2 class="section-title" style="margin-top: 0.65rem; font-size: 1.5rem;">
+              Consegne a Domicilio, in Chiesa e al Cimitero
+            </h2>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: 0.6rem;">
+              Effettuiamo consegne puntuali per omaggi funebri, ricorrenze o per chi non può recarsi personalmente al cimitero (con foto di conferma su WhatsApp a posa avvenuta).
+            </p>
+
+            <h3 style="font-size: 1rem; margin-top: 1.25rem; margin-bottom: 0.65rem;">Zone coperte dal servizio:</h3>
+            <ul class="delivery-list" id="delivery-zones-list">
+              <li>Comune principale e frazioni</li>
+              <li>Comuni limitrofi dell’area flegrea</li>
+              <li>Chiese, parrocchie e camere ardenti</li>
+              <li>Posa diretta su loculi e cappelle cimiteriali</li>
+            </ul>
+
+            <div style="margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: 0.75rem;">
+              <a href="./index.html#mazzo-su-misura" class="btn btn-primary">Richiedi un Mazzo su Misura</a>
+              <a href="./catalogo.html" class="btn btn-outline">Guarda il Catalogo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script type="module" src="./js/layout.js"></script>
+  <script type="module" src="./js/contatti.js"></script>
+</body>
+</html>

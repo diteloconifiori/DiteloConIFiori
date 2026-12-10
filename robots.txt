@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /dettaglio.html
+
+Sitemap: https://TUO-DOMINIO-O-GITHUB-PAGES/sitemap.xml

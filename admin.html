@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Area Riservata Fioraio | Ditelo con i Fiori</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/admin.css" />
+</head>
+<body class="admin-body">
+
+  <!-- =====================================================================
+       VISTA 1: SCHERMATA DI ACCESSO (Firebase Email/Password)
+       ===================================================================== -->
+  <section id="login-view" class="login-screen">
+    <div class="login-screen__top">
+      <a href="./index.html" class="btn btn-ghost btn-sm">← Torna al sito pubblico</a>
+    </div>
+
+    <div class="login-card">
+      <div class="login-card__badge" aria-hidden="true">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 7.5a4.5 4.5 0 1 1 4.5 4.5M12 7.5A4.5 4.5 0 1 0 7.5 12M12 7.5V9m-4.5 3a4.5 4.5 0 1 0 4.5 4.5M7.5 12H9m7.5 0a4.5 4.5 0 1 1-4.5 4.5m4.5-4.5H15m-3 4.5V15"/>
+          <circle cx="12" cy="12" r="2.2"/>
+        </svg>
+      </div>
+
+      <h1 class="login-card__title">Area Riservata</h1>
+      <p class="login-card__subtitle">
+        Accedi per gestire le richieste su misura, il catalogo prodotti, gli avvisi e gli iscritti.
+      </p>
+
+      <form id="admin-login-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Email</label>
+          <input
+            type="email"
+            id="login-email"
+            name="email"
+            class="form-control"
+            placeholder="fioraio@esempio.it"
+            autocomplete="username"
+            required
+          />
+        </div>
+
+        <div class="form-group" style="margin-top: 1rem;">
+          <label class="form-label" for="login-password">Password</label>
+          <div class="password-field">
+            <input
+              type="password"
+              id="login-password"
+              name="password"
+              class="form-control"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="password-toggle" id="toggle-password-btn" aria-label="Mostra o nascondi password">
+              Mostra
+            </button>
+          </div>
+        </div>
+
+        <div id="login-error-box" class="form-feedback error hidden" style="margin-top: 1rem;"></div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit-btn" style="margin-top: 1.35rem;">
+          Accedi al Pannello
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       VISTA 2: DASHBOARD GESTIONALE (Autenticata)
+       ===================================================================== -->
+  <div id="dashboard-view" class="admin-layout hidden">
+    <!-- Backdrop Mobile Sidebar -->
+    <div class="admin-sidebar-backdrop" id="admin-sidebar-backdrop"></div>
+
+    <!-- Sidebar Navigazione -->
+    <aside class="admin-sidebar" id="admin-sidebar" aria-label="Menu gestionale">
+      <div class="admin-sidebar__brand">
+        <span class="admin-sidebar__title">Ditelo con i Fiori</span>
+        <span class="admin-sidebar__user" id="admin-user-email">admin</span>
+      </div>
+
+      <nav class="admin-nav">
+        <button type="button" class="admin-nav__item active" data-tab="richieste">
+          <span>Richieste su Misura</span>
+          <span class="admin-nav__badge" id="sidebar-pending-badge">0</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-tab="catalogo">
+          <span>Catalogo Prodotti</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-tab="impostazioni">
+          <span>Avvisi &amp; Orari</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-tab="newsletter">
+          <span>Iscritti &amp; Email</span>
+        </button>
+        <button type="button" class="admin-nav__item" data-tab="panoramica">
+          <span>Statistiche &amp; Backup</span>
+        </button>
+      </nav>
+
+      <div class="admin-sidebar__footer">
+        <a href="./index.html" target="_blank" rel="noopener noreferrer" class="admin-sidebar__link">
+          ↗ Apri sito pubblico
+        </a>
+        <button type="button" class="btn btn-sm btn-block admin-logout-btn" id="admin-logout-btn">
+          Esci dal Pannello
+        </button>
+      </div>
+    </aside>
+
+    <!-- Contenuto Principale -->
+    <div class="admin-main">
+      <!-- Topbar Mobile Admin -->
+      <header class="admin-topbar">
+        <button type="button" class="mobile-toggle" id="admin-sidebar-open" aria-label="Apri menu admin">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <strong style="font-family: var(--font-serif); color: var(--color-primary);">Pannello Fioraio</strong>
+        <button type="button" class="btn btn-sm btn-outline" id="admin-refresh-btn">Aggiorna</button>
+      </header>
+
+      <div class="admin-content">
+        <!-- KPI Row Sempre Visibile -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-card__label">Richieste in Attesa</span>
+            <strong class="kpi-card__value" id="kpi-pending">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Prodotti in Catalogo</span>
+            <strong class="kpi-card__value" id="kpi-products">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Visite Questo Mese</span>
+            <strong class="kpi-card__value" id="kpi-visits-month">0</strong>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-card__label">Iscritti Newsletter</span>
+            <strong class="kpi-card__value" id="kpi-subscribers">0</strong>
+          </div>
+        </div>
+
+        <!-- ===============================================================
+             TAB 1: RICHIESTE PERSONALIZZATE ("MAZZO SU MISURA")
+             =============================================================== -->
+        <section class="admin-panel" id="tab-richieste">
+          <div class="admin-panel__head">
+            <div>
+              <h2>Richieste Personalizzate</h2>
+              <p>Valuta le richieste inviate dai clienti e rispondi direttamente su WhatsApp.</p>
+            </div>
+            <div class="filter-pills" id="requests-filter-pills">
+              <button type="button" class="filter-pill active" data-req-status="in_attesa">In attesa</button>
+              <button type="button" class="filter-pill" data-req-status="in_discussione">In discussione</button>
+              <button type="button" class="filter-pill" data-req-status="accettata">Accettate</button>
+              <button type="button" class="filter-pill" data-req-status="rifiutata">Rifiutate</button>
+              <button type="button" class="filter-pill" data-req-status="all">Tutte</button>
+            </div>
+          </div>
+
+          <div id="requests-list" class="requests-list">
+            <div class="skeleton" style="height: 140px;"></div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 2: CATALOGO PRODOTTI (CRUD + MULTI-UPLOAD DRIVE)
+             =============================================================== -->
+        <section class="admin-panel hidden" id="tab-catalogo">
+          <div class="admin-panel__head">
+            <div>
+              <h2>Catalogo Prodotti</h2>
+              <p>Aggiungi, modifica o rimuovi mazzi, omaggi cimiteriali, funebri e piante.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="new-product-btn">+ Nuovo Prodotto</button>
+          </div>
+
+          <div class="admin-toolbar">
+            <input
+              type="search"
+              id="admin-product-search"
+              class="form-control"
+              placeholder="Cerca per titolo o categoria..."
+              style="max-width: 320px;"
+            />
+          </div>
+
+          <div id="admin-products-list" class="admin-products-grid"></div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 3: AVVISI, ORARI & IMPOSTAZIONI NEGOZIO
+             =============================================================== -->
+        <section class="admin-panel hidden" id="tab-impostazioni">
+          <div class="admin-panel__head">
+            <div>
+              <h2>Avvisi, Orari e Contatti</h2>
+              <p>Modifica la barra superiore del sito, gli orari e le zone di consegna in tempo reale.</p>
+            </div>
+          </div>
+
+          <form id="site-settings-form" class="admin-card-box">
+            <div class="settings-section">
+              <h3>Barra Avvisi Superiore</h3>
+              <label class="checkbox-row" style="margin-top: 0.75rem;">
+                <input type="checkbox" id="set-banner-attivo" />
+                <span>Mostra barra avvisi in cima a tutte le pagine</span>
+              </label>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="set-banner-testo">Testo dell’avviso</label>
+                <input type="text" id="set-banner-testo" class="form-control" placeholder="Es. Aperti domenica mattina 07:30 – 13:30" />
+              </div>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="set-banner-link">Link opzionale (es. ./catalogo.html)</label>
+                <input type="text" id="set-banner-link" class="form-control" placeholder="Lascia vuoto se non cliccabile" />
+              </div>
+            </div>
+
+            <hr class="admin-divider" />
+
+            <div class="settings-section">
+              <h3>Contatti, Orari e Consegne</h3>
+              <div class="form-row-2" style="margin-top: 0.85rem;">
+                <div class="form-group">
+                  <label class="form-label" for="set-wa-numero">Numero WhatsApp (con prefisso 39)</label>
+                  <input type="text" id="set-wa-numero" class="form-control" placeholder="393330000000" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="set-tel-display">Telefono visualizzato</label>
+                  <input type="text" id="set-tel-display" class="form-control" placeholder="+39 333 000 0000" required />
+                </div>
+              </div>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="set-indirizzo">Indirizzo del negozio</label>
+                <input type="text" id="set-indirizzo" class="form-control" required />
+              </div>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="set-orari">Orari di apertura</label>
+                <input type="text" id="set-orari" class="form-control" required />
+              </div>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="set-zone">Zone di consegna (una per riga)</label>
+                <textarea id="set-zone" class="form-control" rows="4"></textarea>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg" id="save-settings-btn" style="margin-top: 1.5rem;">
+              Salva Impostazioni Sito
+            </button>
+          </form>
+        </section>
+
+        <!-- ===============================================================
+             TAB 4: ISCRITTI NEWSLETTER & INVIO EMAIL VIA GMAIL
+             =============================================================== -->
+        <section class="admin-panel hidden" id="tab-newsletter">
+          <div class="admin-panel__head">
+            <div>
+              <h2>Iscritti &amp; Comunicazioni Email</h2>
+              <p>Invia un avviso per ricorrenze o arrivi stagionali a tutti gli iscritti in CCN tramite Gmail.</p>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" id="export-subscribers-csv-btn">
+              Esporta CSV Iscritti
+            </button>
+          </div>
+
+          <div class="newsletter-admin-grid">
+            <!-- Composizione Email -->
+            <form id="send-newsletter-form" class="admin-card-box">
+              <h3>Invia Aggiornamento agli Iscritti</h3>
+              <p style="font-size: var(--text-xs); color: var(--text-secondary); margin-top: 0.25rem;">
+                Verrà inviato a <strong id="newsletter-recipients-count">0</strong> iscritti attivi in copia nascosta (CCN).
+              </p>
+
+              <div class="form-group" style="margin-top: 1rem;">
+                <label class="form-label" for="nl-subject">Oggetto email *</label>
+                <input type="text" id="nl-subject" class="form-control" placeholder="Es. Prenotazioni aperte per Ognissanti" required />
+              </div>
+
+              <div class="form-group" style="margin-top: 0.85rem;">
+                <label class="form-label" for="nl-message">Messaggio *</label>
+                <textarea id="nl-message" class="form-control" rows="6" placeholder="Scrivi qui il testo per i tuoi clienti..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-primary" id="nl-send-btn" style="margin-top: 1.15rem;">
+                Invia Email agli Iscritti
+              </button>
+            </form>
+
+            <!-- Elenco Iscritti + Aggiunta Manuale -->
+            <div class="admin-card-box">
+              <h3>Elenco Iscritti</h3>
+              <form id="add-subscriber-form" class="inline-add-form" style="margin-top: 0.75rem;">
+                <input type="text" id="sub-add-nome" class="form-control" placeholder="Nome" required />
+                <input type="email" id="sub-add-email" class="form-control" placeholder="Email" required />
+                <button type="submit" class="btn btn-outline">Aggiungi</button>
+              </form>
+
+              <div id="subscribers-list" class="subscribers-list" style="margin-top: 1rem;"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             TAB 5: STATISTICHE & BACKUP DATABASE JSON
+             =============================================================== -->
+        <section class="admin-panel hidden" id="tab-panoramica">
+          <div class="admin-panel__head">
+            <div>
+              <h2>Statistiche &amp; Backup</h2>
+              <p>Conteggio visite senza cookie (1 visita al giorno per dispositivo) ed esportazione dati.</p>
+            </div>
+            <button type="button" class="btn btn-primary" id="export-backup-json-btn">
+              Esporta Backup Completo (.json)
+            </button>
+          </div>
+
+          <div class="admin-card-box">
+            <div class="stats-summary-row">
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Visite Totali Storiche</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-total-visits">0</div>
+              </div>
+              <div>
+                <span style="font-size: var(--text-xs); color: var(--text-secondary);">Visite Oggi</span>
+                <div style="font-size: 1.8rem; font-weight: 700; color: var(--color-primary);" id="stat-today-visits">0</div>
+              </div>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-top: 1.5rem; margin-bottom: 0.75rem;">Pagine più visitate</h3>
+            <ul id="stat-pages-list" class="stats-pages-list"></ul>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE 1: CREA / MODIFICA PRODOTTO CATALOGO
+       ===================================================================== -->
+  <div class="modal-backdrop" id="product-modal-backdrop" aria-hidden="true">
+    <div class="modal" style="max-width: 640px;">
+      <div class="modal__header">
+        <h3 id="product-modal-title">Nuovo Prodotto</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="product-modal-close">✕</button>
+      </div>
+
+      <form id="product-crud-form" class="modal__body">
+        <input type="hidden" id="prod-id" />
+
+        <div class="form-row-2">
+          <div class="form-group">
+            <label class="form-label" for="prod-titolo">Titolo composizione *</label>
+            <input type="text" id="prod-titolo" class="form-control" placeholder="Es. Mazzo Misto per Loculo" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-categoria">Categoria *</label>
+            <select id="prod-categoria" class="form-control" required>
+              <option value="omaggi-cimiteriali">Omaggi Cimiteriali</option>
+              <option value="omaggi-funebri">Omaggi Funebri</option>
+              <option value="piante">Piante &amp; Giardino</option>
+              <option value="bouquet-regali">Bouquet &amp; Regali</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row-2" style="margin-top: 0.9rem;">
+          <div class="form-group">
+            <label class="form-label" for="prod-prezzo">Prezzo base (€) *</label>
+            <input type="number" id="prod-prezzo" class="form-control" step="0.5" min="1" placeholder="25" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="prod-etichetta">Badge opzionale</label>
+            <input type="text" id="prod-etichetta" class="form-control" placeholder="Es. Fiori Freschi / Alta Durata" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-top: 0.9rem;">
+          <label class="form-label" for="prod-descrizione">Descrizione</label>
+          <textarea id="prod-descrizione" class="form-control" rows="3" placeholder="Tipologia fiori, resistenza, consigli..."></textarea>
+        </div>
+
+        <!-- Varianti Prezzo/Taglia -->
+        <div class="form-group" style="margin-top: 0.9rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <label class="form-label">Formati / Dimensioni opzionali (es. Standard, Grande)</label>
+            <button type="button" class="btn btn-sm btn-outline" id="add-variant-btn">+ Aggiungi formato</button>
+          </div>
+          <div id="variants-editor-list" style="display: flex; flex-direction: column; gap: 0.5rem; margin-top: 0.4rem;"></div>
+        </div>
+
+        <!-- Caricamento Foto Copertina & Galleria su Drive -->
+        <div class="form-group" style="margin-top: 1rem;">
+          <label class="form-label">Foto Copertina (caricata direttamente su Google Drive) *</label>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <label class="btn btn-outline btn-sm" for="prod-cover-file">Scegli Foto Copertina</label>
+            <input type="file" id="prod-cover-file" accept="image/*" class="hidden" />
+            <span id="prod-cover-status" style="font-size: var(--text-xs); color: var(--text-secondary);">Nessun file selezionato</span>
+          </div>
+          <input type="hidden" id="prod-copertina-url" />
+          <img id="prod-cover-preview" src="" alt="" class="hidden" style="width: 96px; height: 96px; object-fit: cover; border-radius: var(--radius-md); margin-top: 0.5rem; border: 1px solid var(--border-color);" />
+        </div>
+
+        <div class="form-group" style="margin-top: 0.9rem;">
+          <label class="form-label">Foto Aggiuntive Galleria (selezione multipla opzionale)</label>
+          <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
+            <label class="btn btn-outline btn-sm" for="prod-gallery-files">Aggiungi Foto Galleria</label>
+            <input type="file" id="prod-gallery-files" accept="image/*" multiple class="hidden" />
+            <span id="prod-gallery-status" style="font-size: var(--text-xs); color: var(--text-secondary);">0 foto extra</span>
+          </div>
+          <div id="prod-gallery-thumbs" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;"></div>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 1rem;">
+          <label class="checkbox-row">
+            <input type="checkbox" id="prod-evidenza" />
+            <span>Mostra in Homepage ("Le Nostre Proposte")</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="prod-disponibile" checked />
+            <span>Disponibile subito in negozio</span>
+          </label>
+        </div>
+
+        <div class="modal__footer" style="padding-inline: 0; padding-bottom: 0; margin-top: 1.25rem;">
+          <button type="button" class="btn btn-ghost" id="product-modal-cancel">Annulla</button>
+          <button type="submit" class="btn btn-primary" id="prod-save-btn">Salva Prodotto</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE 2: CONFERMA ELIMINAZIONE PROTETTA (Parola chiave ELIMINA)
+       ===================================================================== -->
+  <div class="modal-backdrop" id="delete-modal-backdrop" aria-hidden="true">
+    <div class="modal" style="max-width: 440px;">
+      <div class="modal__header">
+        <h3 style="color: var(--color-danger);">Conferma Eliminazione</h3>
+        <button type="button" class="btn btn-ghost btn-sm" id="delete-modal-close">✕</button>
+      </div>
+      <div class="modal__body">
+        <p style="font-size: var(--text-sm); color: var(--text-secondary);">
+          Stai per eliminare definitivamente <strong id="delete-target-name">questo elemento</strong>. L’operazione non è reversibile.
+        </p>
+        <div class="form-group" style="margin-top: 1rem;">
+          <label class="form-label" for="delete-confirm-input">Scrivi <strong>ELIMINA</strong> per confermare:</label>
+          <input type="text" id="delete-confirm-input" class="form-control" placeholder="ELIMINA" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal__footer">
+        <button type="button" class="btn btn-ghost" id="delete-modal-cancel">Annulla</button>
+        <button type="button" class="btn btn-danger" id="delete-confirm-btn" disabled>Elimina Definitivamente</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODALE 3: LIGHTBOX FOTO RICHIESTA CLIENTE
+       ===================================================================== -->
+  <div class="modal-backdrop" id="lightbox-backdrop" aria-hidden="true">
+    <div class="modal" style="max-width: 720px; background: #111;">
+      <div class="modal__header" style="border-bottom-color: #333; color: #fff;">
+        <span id="lightbox-caption" style="font-size: var(--text-sm);">Foto riferimento cliente</span>
+        <button type="button" class="btn btn-sm" style="color: #fff;" id="lightbox-close">✕ Chiudi</button>
+      </div>
+      <div class="modal__body" style="padding: 0.75rem; display: grid; place-items: center;">
+        <img id="lightbox-img" src="" alt="Foto ingrandita" style="max-height: 75vh; width: auto; border-radius: var(--radius-md);" />
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/admin.js"></script>
+</body>
+</html>

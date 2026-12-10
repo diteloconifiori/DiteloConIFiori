@@ -1,0 +1,83 @@
+/* ==========================================================================
+   DITELO CON I FIORI — Design System & Tokens
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  /* Palette Sfondo & Superfici */
+  --bg-body: #FAF8F5;          /* Avorio caldo principale */
+  --bg-surface: #FFFFFF;       /* Bianco puro per card e modali */
+  --bg-sand: #F2EDE4;          /* Sabbia tenue per sezioni in evidenza */
+  --bg-muted: #EFECE6;         /* Sfondo secondario input / skeleton */
+
+  /* Colori Brand & Accenti */
+  --color-primary: #1F3A2E;        /* Verde bosco profondo */
+  --color-primary-hover: #162A21;  /* Verde bosco scuro (hover) */
+  --color-primary-tint: rgba(31, 58, 46, 0.08);
+  --color-accent: #B36A4C;         /* Terracotta / bronzo tenue */
+  --color-accent-tint: rgba(179, 106, 76, 0.12);
+
+  /* WhatsApp CTA */
+  --color-whatsapp: #25D366;
+  --color-whatsapp-hover: #1EBE5D;
+  --color-whatsapp-text: #0F291A;
+
+  /* Testi */
+  --text-primary: #222522;     /* Antracite ad alto contrasto */
+  --text-secondary: #5E635E;   /* Grigio oliva per sottotitoli e meta */
+  --text-muted: #7C827C;       /* Testi disabilitati / placeholder */
+  --text-inverse: #FFFFFF;
+
+  /* Bordi & Divisori */
+  --border-color: #E6E1D8;
+  --border-strong: #CFC8BC;
+
+  /* Stati Semantici (Admin & Feedback) */
+  --color-success: #2E7D4F;
+  --color-success-bg: #EAF5EE;
+  --color-warning: #C87A19;
+  --color-warning-bg: #FDF4E7;
+  --color-danger: #C63D3D;
+  --color-danger-bg: #FDECEC;
+
+  /* Tipografia */
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Scala Tipografica Fluida */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px - minimo accessibile */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.35rem;      /* ~21.6px */
+  --text-2xl: clamp(1.6rem, 2.5vw, 2.15rem);
+  --text-3xl: clamp(2rem, 3.8vw, 2.85rem);
+
+  /* Spaziature & Layout */
+  --container-max: 1200px;
+  --container-padding: clamp(1rem, 3vw, 1.75rem);
+  --section-py: clamp(2.75rem, 6vw, 4.75rem);
+  --header-height: 74px;
+
+  /* Raggi di Curvatura */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 9999px;
+
+  /* Ombre */
+  --shadow-xs: 0 1px 2px rgba(31, 58, 46, 0.04);
+  --shadow-sm: 0 4px 12px rgba(31, 58, 46, 0.06);
+  --shadow-md: 0 10px 28px rgba(31, 58, 46, 0.09);
+  --shadow-lg: 0 20px 44px rgba(31, 58, 46, 0.14);
+
+  /* Transizioni & Z-Index */
+  --transition-fast: 160ms ease;
+  --transition-base: 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  --z-header: 100;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-toast: 400;
+}

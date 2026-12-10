@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ditelo con i Fiori | Fioreria accanto al Cimitero — Fiori Freschi e Omaggi</title>
+  <meta name="description" content="Fioreria accanto all'ingresso del Cimitero Comunale: fiori freschi ogni giorno, omaggi cimiteriali e funebri, piante resistenti e mazzi personalizzati su richiesta." />
+  <link rel="canonical" href="./index.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ditelo con i Fiori — Fioreria e Composizioni Floreali" />
+  <meta property="og:description" content="Fiori freschi, composizioni durature, omaggi funebri e mazzi su misura con consegna in zona e in chiesa." />
+  <meta property="og:image" content="./assets/img/hero-shop.jpg" />
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/home.css" />
+
+  <!-- Dati Strutturati SEO Locale (Schema.org Florist) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Florist",
+    "name": "Ditelo con i Fiori",
+    "description": "Fioreria accanto all'ingresso del Cimitero Comunale. Fiori freschi, omaggi cimiteriali, composizioni funebri, piante e mazzi personalizzati.",
+    "image": "./assets/img/hero-shop.jpg",
+    "priceRange": "€€",
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        "opens": "07:30",
+        "closes": "19:30"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <!-- Header & Barra Avvisi condivisi (iniettati da js/layout.js) -->
+  <div id="app-header"></div>
+
+  <main>
+    <!-- 1. HERO SECTION -->
+    <section class="hero">
+  <img
+    src="./assets/img/hero-shop.jpg"
+    alt="Il bancone della fioreria Ditelo con i Fiori"
+    class="hero__bg"
+    id="hero-main-img"
+  />
+  <div class="hero__overlay" aria-hidden="true"></div>
+
+  <div class="container hero__inner">
+    <div class="hero__content">
+      
+
+      <h1 class="hero__title">
+        Fiori freschi, composizioni durature e omaggi curati con rispetto.
+      </h1>
+
+      <p class="hero__subtitle">
+        Ogni mattina riceviamo fiori freschi di stagione, piante resistenti da esterno e prepariamo composizioni su misura per accompagnare i vostri momenti di ricordo e affetto.
+      </p>
+
+      <div class="hero__actions">
+        <a href="./catalogo.html" class="btn btn-primary btn-lg">Sfoglia il Catalogo</a>
+        <a href="#mazzo-su-misura" class="btn btn-outline btn-lg">Chiedi un Mazzo su Misura</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+    <!-- 2. CATEGORIE RAPIDE -->
+    <section class="section" style="padding-top: 1.5rem;">
+      <div class="container">
+        <div class="categories-grid">
+          <a href="./catalogo.html?cat=omaggi-cimiteriali" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🌿</span>
+            <div>
+              <h2 class="category-card__title">Omaggi Cimiteriali</h2>
+              <p class="category-card__desc">Mazzi per loculi, fiori stabilizzati e ciotole resistenti</p>
+            </div>
+          </a>
+
+          <a href="./catalogo.html?cat=omaggi-funebri" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🤍</span>
+            <div>
+              <h2 class="category-card__title">Omaggi Funebri</h2>
+              <p class="category-card__desc">Cuscini, corone e copribara con consegna in chiesa</p>
+            </div>
+          </a>
+
+          <a href="./catalogo.html?cat=piante" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">🪴</span>
+            <div>
+              <h2 class="category-card__title">Piante &amp; Giardino</h2>
+              <p class="category-card__desc">Ciclamini, orchidee e piante verdi da interno ed esterno</p>
+            </div>
+          </a>
+
+          <a href="./catalogo.html?cat=bouquet-regali" class="category-card">
+            <span class="category-card__icon" aria-hidden="true">💐</span>
+            <div>
+              <h2 class="category-card__title">Bouquet &amp; Regali</h2>
+              <p class="category-card__desc">Composizioni fresche per compleanni, lauree e ricorrenze</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. VETRINA PROPOSTE IN EVIDENZA -->
+    <section class="section" style="padding-top: 0.5rem;">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Le Nostre Proposte</h2>
+            <p class="section-subtitle">Creazioni pronte in negozio ogni giorno o personalizzabili su richiesta.</p>
+          </div>
+          <a href="./catalogo.html" class="btn btn-outline">Vedi tutto il catalogo →</a>
+        </div>
+
+        <div class="featured-grid" id="featured-grid">
+          <!-- Skeleton caricamento iniziale -->
+          <div class="skeleton" style="height: 310px;"></div>
+          <div class="skeleton" style="height: 310px;"></div>
+          <div class="skeleton" style="height: 310px;"></div>
+          <div class="skeleton" style="height: 310px;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. RICHIESTA MAZZO PERSONALIZZATO -->
+    <section class="section section-sand" id="mazzo-su-misura">
+      <div class="container custom-request__grid">
+        <div class="custom-request__info">
+          <span class="badge badge-green">Servizio su Richiesta</span>
+          <h2 class="section-title" style="margin-top: 0.75rem;">
+            Hai un’idea in mente? Realizziamo il tuo mazzo su misura.
+          </h2>
+          <p class="section-subtitle">
+            Descrivici i fiori, i colori o la fascia di prezzo che preferisci e, se vuoi, allega una foto di riferimento. Valuteremo subito la disponibilità dei fiori freschi e ti risponderemo direttamente su WhatsApp.
+          </p>
+
+          <ol class="custom-steps">
+            <li>
+              <span class="custom-steps__num">1</span>
+              <div>
+                <strong>Invia descrizione o foto</strong>
+                <p>Indicaci l’occasione, i colori desiderati e quando ti serve.</p>
+              </div>
+            </li>
+            <li>
+              <span class="custom-steps__num">2</span>
+              <div>
+                <strong>Conferma rapida su WhatsApp</strong>
+                <p>Ti rispondiamo con disponibilità, eventuali consigli e prezzo esatto.</p>
+              </div>
+            </li>
+            <li>
+              <span class="custom-steps__num">3</span>
+              <div>
+                <strong>Ritiro in negozio o consegna</strong>
+                <p>Trovi il mazzo pronto all’orario concordato, senza attese.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="custom-request__card">
+          <form id="custom-bouquet-form" novalidate>
+            <!-- Campo honeypot anti-spam -->
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+            <div class="form-group">
+              <label class="form-label" for="req-nome">Il tuo Nome *</label>
+              <input class="form-control" type="text" id="req-nome" name="nomeCliente" placeholder="Es. Maria Rossi" required maxlength="80" />
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label class="form-label" for="req-telefono">Numero WhatsApp *</label>
+              <input class="form-control" type="tel" id="req-telefono" name="telefono" placeholder="Es. 333 123 4567" required maxlength="25" />
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label class="form-label" for="req-descrizione">Descrivi fiori, colori, giorno e budget *</label>
+              <textarea
+                class="form-control"
+                id="req-descrizione"
+                name="descrizione"
+                placeholder="Es. Vorrei un mazzo sui toni del bianco e giallo per sabato mattina, budget indicativo 30€."
+                required
+                maxlength="1500"
+              ></textarea>
+            </div>
+
+            <div class="form-group" style="margin-top: 1rem;">
+              <label class="form-label" for="req-foto">Carica una foto di riferimento (opzionale)</label>
+              <label class="upload-box" for="req-foto" id="upload-dropzone">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                  <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                  <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                <span id="upload-label-text">Tocca qui per scegliere un’immagine dalla galleria</span>
+                <small style="color: var(--text-muted);">JPG, PNG o WebP (ridimensionata in automatico)</small>
+                <input type="file" id="req-foto" name="foto" accept="image/*" class="hidden" />
+              </label>
+
+              <div class="upload-preview hidden" id="upload-preview-box">
+                <img id="upload-preview-img" src="" alt="Anteprima foto allegata" />
+                <button type="button" class="btn btn-sm btn-outline" id="upload-remove-btn">Rimuovi foto</button>
+              </div>
+            </div>
+
+            <div id="custom-form-feedback" class="form-feedback hidden" style="margin-top: 1rem;"></div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="req-submit-btn" style="margin-top: 1.25rem;">
+              Invia Richiesta al Fioraio
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer condiviso (iniettato da js/layout.js) -->
+  <div id="app-footer"></div>
+
+  <script type="module" src="./js/layout.js"></script>
+  <script type="module" src="./js/home.js"></script>
+</body>
+</html>

@@ -1,0 +1,288 @@
+/* ==========================================================================
+   DITELO CON I FIORI — Stili Specifici Homepage
+   ========================================================================== */
+
+/* Hero Section (Full-bleed con sfumatura avorio come su Stitch) */
+.hero {
+  position: relative;
+  min-height: 580px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border-color);
+  background-color: var(--bg-body);
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right 35%;
+  z-index: 0;
+}
+
+.hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    90deg,
+    rgba(250, 248, 245, 0.97) 0%,
+    rgba(250, 248, 245, 0.92) 45%,
+    rgba(250, 248, 245, 0.55) 75%,
+    rgba(250, 248, 245, 0.25) 100%
+  );
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+  padding-block: clamp(3rem, 6vw, 4.75rem);
+}
+
+.hero__content {
+  max-width: 600px;
+}
+
+.hero__title {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin-top: 1rem;
+}
+
+.hero__subtitle {
+  font-size: var(--text-lg);
+  color: var(--text-primary);
+  margin-top: 1rem;
+  max-width: 52ch;
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 1.75rem;
+}
+
+/* Categorie Rapide (4 card affiancate) */
+.categories-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.category-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  padding: 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-xs);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.category-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.category-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background-color: var(--color-primary-tint);
+  display: grid;
+  place-items: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.category-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+
+.category-card__desc {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+/* Vetrina Prodotti in Evidenza */
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+/* Sezione Mazzo su Misura */
+.custom-request__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: start;
+  gap: clamp(2rem, 4vw, 3.5rem);
+}
+
+.custom-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-top: 1.75rem;
+}
+
+.custom-steps li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.custom-steps__num {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  color: var(--text-inverse);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.custom-steps p {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.custom-request__card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: clamp(1.35rem, 3vw, 2rem);
+  box-shadow: var(--shadow-sm);
+}
+
+.upload-box {
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-body);
+  padding: 1.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.35rem;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.upload-box:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-tint);
+}
+
+.upload-preview {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem;
+  background-color: var(--bg-body);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-md);
+}
+
+.upload-preview img {
+  width: 64px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .custom-request__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .categories-grid,
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    min-height: 500px;
+  }
+
+  .hero__bg {
+    object-position: 54% 20%;
+    opacity: 0.92;
+  }
+
+  .hero__overlay {
+    background: linear-gradient(
+      180deg,
+      rgba(250, 248, 245, 0.88) 0%,
+      rgba(250, 248, 245, 0.72) 60%,
+      rgba(250, 248, 245, 0.45) 100%
+    );
+  }
+}
+
+@media (max-width: 560px) {
+  .categories-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
+  }
+
+  .category-card {
+    flex-direction: column;
+    padding: 0.85rem;
+    gap: 0.55rem;
+  }
+
+  .category-card__icon {
+    width: 34px;
+    height: 34px;
+    font-size: 1rem;
+  }
+
+  .category-card__title {
+    font-size: 0.9rem;
+    line-height: 1.25;
+  }
+
+  .category-card__desc {
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+
+  .featured-grid .product-card__body {
+    padding: 0.75rem;
+  }
+
+  .featured-grid .product-card__title {
+    font-size: 0.95rem;
+  }
+
+  .featured-grid .product-card__desc {
+    display: none;
+  }
+}

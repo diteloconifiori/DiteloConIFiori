@@ -1,0 +1,62 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Sostituisci con l'email amministratore configurata in Firebase Authentication
+    function isAdmin() {
+      return request.auth != null &&
+             request.auth.token.email in [
+               'fioraio@esempio.it'
+             ];
+    }
+
+    // 1. Catalogo Prodotti: tutti possono leggere, solo l'admin può creare/modificare/eliminare
+    match /creazioni/{creazioneId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 2. Impostazioni Sito (banner avvisi, orari, numero WhatsApp): lettura pubblica, scrittura admin
+    match /settings/{docId} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // 3. Richieste Personalizzate ("Mazzo su Misura"):
+    // Chiunque può inviare una nuova richiesta valida, ma solo l'admin può leggerle e gestirle
+    match /richieste_personalizzate/{richiestaId} {
+      allow create: if request.resource.data.keys().hasAll(['nomeCliente', 'telefono', 'descrizione', 'stato', 'createdAt'])
+                    && request.resource.data.stato == 'in_attesa'
+                    && request.resource.data.nomeCliente is string
+                    && request.resource.data.nomeCliente.size() >= 2
+                    && request.resource.data.nomeCliente.size() <= 80
+                    && request.resource.data.telefono is string
+                    && request.resource.data.telefono.size() >= 6
+                    && request.resource.data.telefono.size() <= 25
+                    && request.resource.data.descrizione is string
+                    && request.resource.data.descrizione.size() >= 5
+                    && request.resource.data.descrizione.size() <= 1500;
+
+      allow read, update, delete: if isAdmin();
+    }
+
+    // 4. Iscritti Newsletter:
+    // Creazione pubblica con consenso; lettura lista limitata a 1 doc per controllo duplicati, lista completa solo admin
+    match /iscritti/{iscrittoId} {
+      allow create: if request.resource.data.email is string
+                    && request.resource.data.email.size() >= 5
+                    && request.resource.data.email.size() <= 120
+                    && request.resource.data.consenso == true;
+
+      allow list: if isAdmin() || (request.query.limit != null && request.query.limit <= 1);
+      allow get, update, delete: if isAdmin();
+    }
+
+    // 5. Analytics Leggero (contatore visite giornaliero):
+    // Lettura e aggiornamento incrementale pubblico, eliminazione solo admin
+    match /analytics/{docId} {
+      allow read, create, update: if true;
+      allow delete: if isAdmin();
+    }
+  }
+}

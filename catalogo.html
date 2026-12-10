@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Catalogo Fiori e Composizioni | Ditelo con i Fiori</title>
+  <meta name="description" content="Sfoglia il catalogo completo: omaggi cimiteriali, composizioni funebri, piante da esterno e interno, bouquet freschi per ogni ricorrenza." />
+  <link rel="canonical" href="./catalogo.html" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/style.css" />
+  <link rel="stylesheet" href="./css/catalogo.css" />
+</head>
+<body>
+  <div id="app-header"></div>
+
+  <main>
+    <!-- Intestazione Pagina -->
+    <section class="catalog-header">
+      <div class="container">
+        <h1 class="section-title">Il Nostro Catalogo</h1>
+        <p class="section-subtitle">
+          Scegli tra le nostre composizioni pronte in negozio oppure richiedi una variante personalizzata su misura.
+        </p>
+      </div>
+    </section>
+
+    <!-- Filtri & Griglia Prodotti -->
+    <section class="section" style="padding-top: 1.75rem;">
+      <div class="container">
+        <!-- Barra Filtri Pill + Ricerca -->
+        <div class="catalog-toolbar">
+          <div class="filter-pills" role="tablist" aria-label="Filtra per categoria">
+            <button type="button" class="filter-pill active" data-category="all">Tutti</button>
+            <button type="button" class="filter-pill" data-category="omaggi-cimiteriali">Omaggi Cimiteriali</button>
+            <button type="button" class="filter-pill" data-category="omaggi-funebri">Omaggi Funebri</button>
+            <button type="button" class="filter-pill" data-category="piante">Piante &amp; Giardino</button>
+            <button type="button" class="filter-pill" data-category="bouquet-regali">Bouquet &amp; Regali</button>
+          </div>
+
+          <div class="catalog-search">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input
+              type="search"
+              id="catalog-search-input"
+              placeholder="Cerca per fiore o occasione..."
+              aria-label="Cerca nel catalogo"
+            />
+          </div>
+        </div>
+
+        <p class="catalog-count" id="catalog-count" aria-live="polite"></p>
+
+        <!-- Griglia Prodotti (3 col desktop, 2 col compatte mobile) -->
+        <div class="catalog-grid" id="catalogo-grid">
+          <div class="skeleton" style="height: 300px;"></div>
+          <div class="skeleton" style="height: 300px;"></div>
+          <div class="skeleton" style="height: 300px;"></div>
+          <div class="skeleton" style="height: 300px;"></div>
+          <div class="skeleton" style="height: 300px;"></div>
+          <div class="skeleton" style="height: 300px;"></div>
+        </div>
+
+        <!-- Banner Callout Mazzo su Misura -->
+        <div class="catalog-callout">
+          <div>
+            <h2 style="font-size: 1.3rem;">Non trovi esattamente quello che cerchi?</h2>
+            <p style="font-size: var(--text-sm); color: var(--text-secondary); margin-top: 0.25rem;">
+              Inviaci una foto o descrivici i fiori che desideri: prepariamo composizioni su misura su richiesta.
+            </p>
+          </div>
+          <a href="./index.html#mazzo-su-misura" class="btn btn-primary">Chiedi un Mazzo su Misura</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="app-footer"></div>
+
+  <script type="module" src="./js/layout.js"></script>
+  <script type="module" src="./js/catalogo.js"></script>
+</body>
+</html>

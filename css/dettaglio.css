@@ -1,0 +1,231 @@
+/* ==========================================================================
+   DITELO CON I FIORI — Stili Specifici Scheda Singolo Prodotto
+   ========================================================================== */
+
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+}
+
+.breadcrumb a:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+/* Galleria Foto */
+.detail-gallery__main {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background-color: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.detail-gallery__main img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.detail-gallery__badge {
+  position: absolute;
+  top: 0.9rem;
+  left: 0.9rem;
+}
+
+.detail-gallery__thumbs {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.detail-thumb {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-color);
+  overflow: hidden;
+  flex-shrink: 0;
+  opacity: 0.75;
+  transition: opacity var(--transition-fast), border-color var(--transition-fast);
+}
+
+.detail-thumb:hover,
+.detail-thumb.active {
+  opacity: 1;
+  border-color: var(--color-primary);
+}
+
+.detail-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Informazioni Prodotto */
+.detail-info {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.detail-info__title {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  margin-top: 0.65rem;
+}
+
+.detail-info__price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-color);
+  width: 100%;
+}
+
+.detail-info__price {
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.detail-info__price-note {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+/* Selettore Varianti */
+.detail-variants {
+  width: 100%;
+  margin-top: 1.25rem;
+}
+
+.detail-variants__label {
+  display: block;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.detail-variants__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.variant-pill {
+  padding: 0.58rem 0.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-color);
+  background-color: var(--bg-surface);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  color: var(--text-primary);
+  transition: all var(--transition-fast);
+}
+
+.variant-pill:hover {
+  border-color: var(--color-primary);
+}
+
+.variant-pill.selected {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-tint);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.detail-info__desc {
+  margin-top: 1.25rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  white-space: pre-line;
+}
+
+/* Box Vantaggi Pratici */
+.detail-perks {
+  width: 100%;
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.2rem;
+  background-color: var(--bg-sand);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.detail-perk {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.detail-perk svg {
+  color: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.detail-perk strong {
+  display: block;
+  font-size: var(--text-sm);
+  color: var(--text-primary);
+}
+
+.detail-perk span {
+  font-size: var(--text-xs);
+  color: var(--text-secondary);
+}
+
+/* Azioni */
+.detail-actions {
+  width: 100%;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.detail-custom-link {
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+}
+
+.detail-custom-link strong {
+  color: var(--color-primary);
+}
+
+.detail-custom-link:hover strong {
+  text-decoration: underline;
+}
+
+@media (max-width: 820px) {
+  .detail-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .detail-gallery__main {
+    aspect-ratio: 1 / 1;
+  }
+}
