@@ -323,6 +323,16 @@
   border-radius: var(--radius-pill);
 }
 
+/* Registro richieste archiviate */
+.request-card--archived {
+  background-color: var(--bg-muted);
+}
+
+.request-card__archived-date {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
 .request-card__note {
   margin-top: 0.75rem;
 }

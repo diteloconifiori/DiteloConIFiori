@@ -22,6 +22,7 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  deleteField,
   orderBy,
   query,
   serverTimestamp
@@ -240,14 +241,22 @@ function renderRequests() {
   const container = document.getElementById('requests-list');
   if (!container) return;
 
-  const filtered = requestsCache.filter((r) =>
-    activeRequestFilter === 'all' ? true : r.stato === activeRequestFilter
-  );
+  // Vista "Archiviate": solo il registro storico. Tutte le altre viste
+  // (per stato e "Tutte") nascondono di default le richieste archiviate.
+  const filtered = requestsCache.filter((r) => {
+    if (activeRequestFilter === 'archiviate') return r.archiviata === true;
+    if (r.archiviata) return false;
+    return activeRequestFilter === 'all' ? true : r.stato === activeRequestFilter;
+  });
 
   if (filtered.length === 0) {
     container.innerHTML = `
       <div class="empty-state">
-        <p>Nessuna richiesta in questa sezione.</p>
+        <p>${
+          activeRequestFilter === 'archiviate'
+            ? 'Nessuna richiesta archiviata.'
+            : 'Nessuna richiesta in questa sezione.'
+        }</p>
       </div>
     `;
     return;
@@ -269,9 +278,16 @@ function renderRequests() {
       const dateStr = req.createdAt?.toDate
         ? req.createdAt.toDate().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })
         : 'Recente';
+      const isArchived = req.archiviata === true;
+      // "Archivia" compare solo sulle richieste già lavorate
+      // (accettata / in discussione / rifiutata), non su quelle in attesa.
+      const canArchive = !isArchived && req.stato !== 'in_attesa';
+      const archivedDateStr = req.archivedAt?.toDate
+        ? req.archivedAt.toDate().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' })
+        : '';
 
       return `
-        <article class="request-card ${hasPhoto ? '' : 'no-photo'}">
+        <article class="request-card ${hasPhoto ? '' : 'no-photo'}${isArchived ? ' request-card--archived' : ''}">
           ${
             hasPhoto
               ? `
@@ -288,7 +304,9 @@ function renderRequests() {
               <span style="font-size: var(--text-sm); color: var(--text-secondary);">${escapeHtml(req.telefono)}</span>
               ${req.codiceRichiesta ? `<span class="request-code">Codice: ${escapeHtml(req.codiceRichiesta)}</span>` : ''}
               <span class="badge ${st.cls}">${st.text}</span>
+              ${isArchived ? `<span class="badge badge-surface">Archiviata</span>` : ''}
               <span style="font-size: var(--text-xs); color: var(--text-muted);">${dateStr}</span>
+              ${isArchived && archivedDateStr ? `<span class="request-card__archived-date">Archiviata il ${archivedDateStr}</span>` : ''}
             </div>
             <p class="request-card__desc">${escapeHtml(req.descrizione)}</p>
             <div class="request-card__note">
@@ -311,15 +329,30 @@ function renderRequests() {
           </div>
 
           <div class="request-card__actions">
-            <button type="button" class="btn btn-whatsapp btn-sm" data-req-action="accetta" data-req-id="${req.id}">
-              Accetta &amp; Apri WhatsApp
-            </button>
-            <button type="button" class="btn btn-warning-outline btn-sm" data-req-action="discuti" data-req-id="${req.id}">
-              Discuti Fattibilità su WA
-            </button>
-            <button type="button" class="btn btn-danger-ghost btn-sm" data-req-action="rifiuta" data-req-id="${req.id}">
-              Rifiuta richiesta
-            </button>
+            ${
+              isArchived
+                ? `
+                  <button type="button" class="btn btn-outline btn-sm" data-req-action="ripristina" data-req-id="${req.id}">
+                    Ripristina richiesta
+                  </button>
+                `
+                : `
+                  <button type="button" class="btn btn-whatsapp btn-sm" data-req-action="accetta" data-req-id="${req.id}">
+                    Accetta &amp; Apri WhatsApp
+                  </button>
+                  <button type="button" class="btn btn-warning-outline btn-sm" data-req-action="discuti" data-req-id="${req.id}">
+                    Discuti Fattibilità su WA
+                  </button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-req-action="rifiuta" data-req-id="${req.id}">
+                    Rifiuta richiesta
+                  </button>
+                  ${canArchive ? `
+                    <button type="button" class="btn btn-outline btn-sm" data-req-action="archivia" data-req-id="${req.id}">
+                      Archivia
+                    </button>
+                  ` : ''}
+                `
+            }
           </div>
         </article>
       `;
@@ -367,6 +400,46 @@ async function handleRequestAction(reqId, actionType) {
     } catch (err) {
       console.error('Errore salvataggio nota:', err);
       showToast('Errore durante il salvataggio della nota.', 'error');
+    }
+    return;
+  }
+
+  // Archiviazione nel registro storico: il documento resta su Firestore,
+  // non viene eliminato e lo stato (e lo specchio stati_richieste) non cambia.
+  if (actionType === 'archivia') {
+    try {
+      await updateDoc(doc(db, 'richieste_personalizzate', reqId), {
+        archiviata: true,
+        archivedAt: serverTimestamp(),
+        updatedAt: serverTimestamp()
+      });
+      req.archiviata = true;
+      renderRequests();
+      updateKPIs();
+      showToast('Richiesta archiviata. La trovi nel registro Archiviate.');
+    } catch (err) {
+      console.error('Errore archiviazione richiesta:', err);
+      showToast('Errore durante l’archiviazione.', 'error');
+    }
+    return;
+  }
+
+  // Ripristino dal registro: torna tra le richieste attive con lo stesso stato.
+  if (actionType === 'ripristina') {
+    try {
+      await updateDoc(doc(db, 'richieste_personalizzate', reqId), {
+        archiviata: false,
+        archivedAt: deleteField(),
+        updatedAt: serverTimestamp()
+      });
+      req.archiviata = false;
+      delete req.archivedAt;
+      renderRequests();
+      updateKPIs();
+      showToast('Richiesta ripristinata tra le richieste attive.');
+    } catch (err) {
+      console.error('Errore ripristino richiesta:', err);
+      showToast('Errore durante il ripristino.', 'error');
     }
     return;
   }
