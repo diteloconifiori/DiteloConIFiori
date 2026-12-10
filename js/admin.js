@@ -200,6 +200,7 @@ async function loadRequests() {
     renderRequests();
   } catch (err) {
     console.error('Errore caricamento richieste:', err);
+    // Lo skeleton viene sostituito anche in caso di errore: mai lasciato bloccato.
     if (container) {
       container.innerHTML = `
         <div class="empty-state">
@@ -207,6 +208,31 @@ async function loadRequests() {
         </div>
       `;
     }
+  }
+}
+
+/**
+ * Sincronizza lo specchio pubblico stati_richieste/{codiceRichiesta}
+ * (letto dal cliente in home) con stato e nota correnti.
+ * Senza codice la richiesta è precedente a questa funzione: niente da sincronizzare.
+ */
+async function syncRequestStatusMirror(req, stato, notaCliente) {
+  const codice = req.codiceRichiesta;
+  if (!codice) return;
+  try {
+    await setDoc(
+      doc(db, 'stati_richieste', codice),
+      {
+        codice,
+        stato,
+        notaCliente: notaCliente ?? req.notaCliente ?? '',
+        updatedAt: serverTimestamp()
+      },
+      { merge: true }
+    );
+  } catch (err) {
+    console.error('Errore sincronizzazione stati_richieste:', err);
+    showToast('Stato salvato, ma lo specchio pubblico non si è aggiornato.', 'error');
   }
 }
 
@@ -260,10 +286,28 @@ function renderRequests() {
             <div class="request-card__meta">
               <strong style="font-size: 1.05rem;">${escapeHtml(req.nomeCliente)}</strong>
               <span style="font-size: var(--text-sm); color: var(--text-secondary);">${escapeHtml(req.telefono)}</span>
+              ${req.codiceRichiesta ? `<span class="request-code">Codice: ${escapeHtml(req.codiceRichiesta)}</span>` : ''}
               <span class="badge ${st.cls}">${st.text}</span>
               <span style="font-size: var(--text-xs); color: var(--text-muted);">${dateStr}</span>
             </div>
             <p class="request-card__desc">${escapeHtml(req.descrizione)}</p>
+            <div class="request-card__note">
+              <label class="form-label" for="req-note-${req.id}">Nota per il cliente (visibile nel controllo stato)</label>
+              <div class="request-card__note-row">
+                <input
+                  type="text"
+                  id="req-note-${req.id}"
+                  class="form-control"
+                  data-req-note="${req.id}"
+                  placeholder="Es. Possiamo farlo per sabato, prezzo 35€"
+                  value="${escapeHtml(req.notaCliente || req.noteAdmin || '')}"
+                  maxlength="300"
+                />
+                <button type="button" class="btn btn-outline btn-sm" data-req-action="salva-nota" data-req-id="${req.id}">
+                  Salva nota
+                </button>
+              </div>
+            </div>
           </div>
 
           <div class="request-card__actions">
@@ -305,6 +349,28 @@ async function handleRequestAction(reqId, actionType) {
   const req = requestsCache.find((r) => r.id === reqId);
   if (!req) return;
 
+  // Salvataggio nota per il cliente (senza cambio di stato): aggiorna
+  // richieste_personalizzate e sincronizza lo specchio stati_richieste.
+  if (actionType === 'salva-nota') {
+    const noteInput = document.querySelector(`[data-req-note="${reqId}"]`);
+    const notaCliente = noteInput ? noteInput.value.trim() : '';
+    try {
+      await updateDoc(doc(db, 'richieste_personalizzate', reqId), {
+        notaCliente,
+        noteAdmin: notaCliente,
+        updatedAt: serverTimestamp()
+      });
+      req.notaCliente = notaCliente;
+      req.noteAdmin = notaCliente;
+      await syncRequestStatusMirror(req, req.stato, notaCliente);
+      showToast('Nota per il cliente salvata.');
+    } catch (err) {
+      console.error('Errore salvataggio nota:', err);
+      showToast('Errore durante il salvataggio della nota.', 'error');
+    }
+    return;
+  }
+
   let newStatus = req.stato;
   let waMessage = '';
 
@@ -330,6 +396,7 @@ async function handleRequestAction(reqId, actionType) {
     });
 
     req.stato = newStatus;
+    await syncRequestStatusMirror(req, newStatus);
     renderRequests();
     updateKPIs();
 
