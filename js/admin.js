@@ -914,11 +914,18 @@ function renderSubscribers() {
   list.querySelectorAll('[data-del-sub]').forEach((btn) => {
     btn.addEventListener('click', async () => {
       const id = btn.dataset.delSub;
-      await deleteDoc(doc(db, 'iscritti', id));
-      subscribersCache = subscribersCache.filter((s) => s.id !== id);
-      renderSubscribers();
-      updateKPIs();
-      showToast('Iscritto rimosso.');
+      const sub = subscribersCache.find((s) => s.id === id);
+      if (!confirm(`Rimuovere l'iscritto ${sub?.email || ''} dalla newsletter?`)) return;
+      try {
+        await deleteDoc(doc(db, 'iscritti', id));
+        subscribersCache = subscribersCache.filter((s) => s.id !== id);
+        renderSubscribers();
+        updateKPIs();
+        showToast('Iscritto rimosso.');
+      } catch (err) {
+        console.error('Errore rimozione iscritto:', err);
+        showToast('Errore durante la rimozione. Riprova.', 'error');
+      }
     });
   });
 }
@@ -931,18 +938,23 @@ function setupNewsletterAdmin() {
     const email = document.getElementById('sub-add-email').value.trim().toLowerCase();
     if (!nome || !email) return;
 
-    await addDoc(collection(db, 'iscritti'), {
-      nome,
-      email,
-      consenso: true,
-      attivo: true,
-      createdAt: serverTimestamp()
-    });
+    try {
+      await addDoc(collection(db, 'iscritti'), {
+        nome,
+        email,
+        consenso: true,
+        attivo: true,
+        createdAt: serverTimestamp()
+      });
 
-    e.target.reset();
-    await loadSubscribers();
-    updateKPIs();
-    showToast('Contatto aggiunto.');
+      e.target.reset();
+      await loadSubscribers();
+      updateKPIs();
+      showToast('Contatto aggiunto.');
+    } catch (err) {
+      console.error('Errore aggiunta iscritto:', err);
+      showToast('Errore durante il salvataggio. Riprova.', 'error');
+    }
   });
 
   // Export CSV

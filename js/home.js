@@ -299,6 +299,10 @@ function setupCustomBouquetForm() {
     try {
       let uploadedImageUrl = '';
 
+      // Genera prima il codice breve univoco (es. DCF-4829), così viene
+      // incluso anche nella notifica email al fioraio.
+      const codiceRichiesta = await generateUniqueRequestCode();
+
       // Se l'endpoint Apps Script è configurato, invia foto (se presente) + notifica email al fioraio
       const hasValidEndpoint =
         SITE_CONFIG.appsScriptUrl && !SITE_CONFIG.appsScriptUrl.includes('INSERISCI_QUI');
@@ -309,6 +313,7 @@ function setupCustomBouquetForm() {
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({
             action: 'publicUploadRequest',
+            codiceRichiesta,
             nomeCliente,
             telefono,
             descrizione,
@@ -327,9 +332,7 @@ function setupCustomBouquetForm() {
         throw new Error('Configura l’URL di Google Apps Script in js/config.js per caricare le immagini.');
       }
 
-      // Genera il codice breve univoco (es. DCF-4829) e salva la richiesta
-      // su Firestore (stato iniziale: 'in_attesa')
-      const codiceRichiesta = await generateUniqueRequestCode();
+      // Salva la richiesta su Firestore (stato iniziale: 'in_attesa')
       await addDoc(collection(db, 'richieste_personalizzate'), {
         codiceRichiesta,
         nomeCliente,

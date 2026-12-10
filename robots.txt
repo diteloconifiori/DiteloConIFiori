@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin.html
 Disallow: /dettaglio.html
 
-Sitemap: https://TUO-DOMINIO-O-GITHUB-PAGES/sitemap.xml
+Sitemap: https://diteloconifiori.github.io/DiteloConIFiori/sitemap.xml
