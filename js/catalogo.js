@@ -190,6 +190,7 @@ function setupCatalogControls() {
     if (item) {
       addToCart({
         id: item.id,
+        codiceProdotto: item.codiceProdotto || '',
         titolo: item.titolo,
         prezzo: item.prezzoBase,
         copertina: item.copertina

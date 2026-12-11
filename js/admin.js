@@ -657,10 +657,38 @@ function setupRequestsFilters() {
    4. CRUD CATALOGO PRODOTTI + UPLOAD DIRETTO SU GOOGLE DRIVE
    ========================================================================== */
 
+/**
+ * Genera un codice prodotto univoco leggibile (es. DCF-P4829),
+ * verificando che non sia già usato da un altro prodotto in catalogo.
+ */
+function generateUniqueProductCode() {
+  const used = new Set(productsCache.map((p) => p.codiceProdotto).filter(Boolean));
+  let code;
+  do {
+    code = `DCF-P${Math.floor(1000 + Math.random() * 9000)}`;
+  } while (used.has(code));
+  return code;
+}
+
 async function loadProducts() {
   try {
     const snap = await getDocs(collection(db, 'creazioni'));
     productsCache = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+    // Prodotti creati prima del codice univoco: assegnaglielo ora
+    for (const prod of productsCache) {
+      if (!prod.codiceProdotto) {
+        prod.codiceProdotto = generateUniqueProductCode();
+        try {
+          await updateDoc(doc(db, 'creazioni', prod.id), {
+            codiceProdotto: prod.codiceProdotto
+          });
+        } catch (err) {
+          console.warn('Assegnazione codice prodotto non riuscita:', prod.id, err);
+        }
+      }
+    }
+
     renderAdminProducts();
   } catch (err) {
     console.error('Errore caricamento prodotti admin:', err);
@@ -676,6 +704,7 @@ function renderAdminProducts() {
     if (!term) return true;
     return (
       (p.titolo || '').toLowerCase().includes(term) ||
+      (p.codiceProdotto || '').toLowerCase().includes(term) ||
       (SITE_CONFIG.categories[p.categoria] || '').toLowerCase().includes(term)
     );
   });
@@ -696,6 +725,7 @@ function renderAdminProducts() {
             <div style="min-width: 0;">
               <span style="font-size: 0.7rem; font-weight: 700; color: var(--color-accent); text-transform: uppercase;">${escapeHtml(cat)}</span>
               <h3 style="font-size: 1rem; margin-top: 0.15rem;">${escapeHtml(p.titolo)}</h3>
+              ${p.codiceProdotto ? `<div style="font-size: var(--text-xs); color: var(--text-secondary);">Codice: ${escapeHtml(p.codiceProdotto)}</div>` : ''}
               <strong style="font-size: var(--text-sm);">${formatPrice(p.prezzoBase)}</strong>
               ${p.inEvidenza ? '<span class="badge badge-green" style="margin-left: 0.4rem;">Home</span>' : ''}
             </div>
@@ -938,12 +968,15 @@ function setupProductCrudModal() {
     try {
       const existingId = document.getElementById('prod-id').value;
       if (existingId) {
+        const existing = productsCache.find((p) => p.id === existingId);
+        payload.codiceProdotto = existing?.codiceProdotto || generateUniqueProductCode();
         await updateDoc(doc(db, 'creazioni', existingId), payload);
         showToast('Prodotto aggiornato!');
       } else {
+        payload.codiceProdotto = generateUniqueProductCode();
         payload.createdAt = serverTimestamp();
         await addDoc(collection(db, 'creazioni'), payload);
-        showToast('Nuovo prodotto aggiunto al catalogo!');
+        showToast(`Nuovo prodotto aggiunto al catalogo! Codice: ${payload.codiceProdotto}`);
       }
 
       closeModal();

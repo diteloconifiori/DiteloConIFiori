@@ -30,9 +30,10 @@ function updateWhatsAppOrderLink() {
     ? ` (formato ${selectedVariant.nome} — ${formatPrice(selectedVariant.prezzo)})`
     : ` (${formatPrice(productData.prezzoBase)})`;
 
+  const codePart = productData.codiceProdotto ? ` [${productData.codiceProdotto}]` : '';
   const message =
     `Ciao ${SITE_CONFIG.shopName}! Vorrei ordinare la composizione ` +
-    `"${productData.titolo}"${variantPart}. ` +
+    `"${productData.titolo}"${codePart}${variantPart}. ` +
     `È disponibile per il ritiro o la consegna?`;
 
   waBtn.href = buildWhatsAppUrl(currentSiteSettings.whatsappNumero, message);
@@ -172,6 +173,9 @@ async function initProductDetail() {
     document.getElementById('detail-category-badge').textContent = catLabel;
     document.getElementById('detail-status-badge').textContent = statusText;
     document.getElementById('detail-title').textContent = productData.titolo;
+    document.getElementById('detail-code').textContent = productData.codiceProdotto
+      ? `Codice prodotto: ${productData.codiceProdotto}`
+      : '';
     document.getElementById('detail-desc').textContent =
       productData.descrizione || 'Composizione artigianale realizzata con fiori freschi selezionati.';
 
@@ -196,6 +200,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!productData) return;
     addToCart({
       id: productData.id,
+      codiceProdotto: productData.codiceProdotto || '',
       titolo: productData.titolo,
       variante: selectedVariant ? selectedVariant.nome : '',
       prezzo: selectedVariant ? selectedVariant.prezzo : productData.prezzoBase,

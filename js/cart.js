@@ -56,16 +56,18 @@ export function getCartTotal() {
  * Aggiunge un prodotto al carrello. Stesso prodotto + stessa variante
  * aumenta la quantità invece di creare una riga doppia.
  */
-export function addToCart({ id, titolo, variante = '', prezzo, copertina = '' }) {
+export function addToCart({ id, codiceProdotto = '', titolo, variante = '', prezzo, copertina = '' }) {
   const items = readCart();
   const chiave = `${id}|${variante}`;
   const existing = items.find((i) => i.chiave === chiave);
   if (existing) {
     existing.quantita = Number(existing.quantita) + 1;
+    if (!existing.codiceProdotto && codiceProdotto) existing.codiceProdotto = codiceProdotto;
   } else {
     items.push({
       chiave,
       id,
+      codiceProdotto,
       titolo: titolo || 'Composizione',
       variante,
       prezzo: Number(prezzo) || 0,
@@ -113,8 +115,9 @@ function updateBadge() {
 
 function buildCheckoutUrl() {
   const lines = readCart().map((i) => {
+    const codePart = i.codiceProdotto ? ` [${i.codiceProdotto}]` : '';
     const variantPart = i.variante ? ` (formato ${i.variante})` : '';
-    return `• ${i.quantita} × ${i.titolo}${variantPart} — ${formatPrice(i.prezzo * i.quantita)}`;
+    return `• ${i.quantita} × ${i.titolo}${codePart}${variantPart} — ${formatPrice(i.prezzo * i.quantita)}`;
   });
   const message =
     `Ciao ${SITE_CONFIG.shopName}! Vorrei ordinare:\n` +
@@ -151,6 +154,7 @@ function renderCart() {
           <img class="cart-item__img" src="${escapeHtml(normalizeDriveUrl(i.copertina, 'w200'))}" alt="" />
           <div class="cart-item__info">
             <strong>${escapeHtml(i.titolo)}</strong>
+            ${i.codiceProdotto ? `<span class="cart-item__variant">${escapeHtml(i.codiceProdotto)}</span>` : ''}
             ${i.variante ? `<span class="cart-item__variant">Formato ${escapeHtml(i.variante)}</span>` : ''}
             <span class="cart-item__price">${formatPrice(i.prezzo * i.quantita)}</span>
             <div class="cart-item__qty">
