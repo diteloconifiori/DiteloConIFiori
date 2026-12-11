@@ -659,9 +659,10 @@ h1, h2, h3, .font-serif {
 .btn-facebook {
   background-color: #1877F2;
   color: #FFFFFF;
-  width: 40px;
+  width: 38px;
   padding-inline: 0;
   justify-content: center;
+  align-items: center;
   flex-shrink: 0;
 }
 
