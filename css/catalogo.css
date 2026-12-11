@@ -156,23 +156,5 @@
     display: none;
   }
 
-  .catalog-grid .product-card__footer {
-    padding-top: 0.55rem;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0.45rem;
-  }
-
-  .catalog-grid .product-card__footer .btn {
-    width: 100%;
-    text-align: center;
-  }
-
-  .catalog-grid .product-card__actions {
-    width: 100%;
-  }
-
-  .catalog-grid .product-card__actions .btn {
-    flex: 1;
-  }
+  /* Footer card mobile: regole condivise in style.css (.product-card__footer) */
 }

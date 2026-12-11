@@ -809,6 +809,37 @@ h1, h2, h3, .font-serif {
   color: var(--text-secondary);
 }
 
+/* Card prodotto su mobile (home + catalogo a 2 colonne): prezzo su una riga,
+   bottoni Aggiungi/Dettagli affiancati a tutta larghezza senza sforare */
+@media (max-width: 640px) {
+  .product-card__title,
+  .product-card__category {
+    overflow-wrap: break-word;
+  }
+
+  .product-card__footer {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+    padding-top: 0.55rem;
+  }
+
+  .product-card__price {
+    white-space: nowrap;
+  }
+
+  .product-card__actions {
+    width: 100%;
+  }
+
+  .product-card__actions .btn {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 0.35rem;
+    font-size: 0.75rem;
+  }
+}
+
 /* 8. Form & Controlli Input
    ========================================================================== */
 .form-group {
