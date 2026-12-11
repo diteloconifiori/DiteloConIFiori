@@ -234,6 +234,12 @@ function renderFooter(settings) {
             <li><strong>Orari:</strong> ${escapeHtml(settings.orari)}</li>
             <li><strong>Telefono / WA:</strong> <a href="${waHref}" target="_blank" rel="noopener noreferrer">${escapeHtml(settings.telefonoDisplay)}</a></li>
           </ul>
+          <a class="footer-social" href="${escapeHtml(SITE_CONFIG.facebookUrl || 'https://www.facebook.com/profile.php?id=100067342046365')}" target="_blank" rel="noopener noreferrer" aria-label="Pagina Facebook di Ditelo con i Fiori">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/>
+            </svg>
+            <span>Seguici su Facebook</span>
+          </a>
         </div>
 
         <div>

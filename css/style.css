@@ -1010,6 +1010,20 @@ textarea.form-control {
   text-decoration: underline;
 }
 
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.footer-social:hover {
+  color: var(--text-inverse);
+  text-decoration: underline;
+}
+
 .footer-newsletter {
   display: flex;
   flex-direction: column;

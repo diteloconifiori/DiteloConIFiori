@@ -17,6 +17,7 @@ export const SITE_CONFIG = {
   defaultAddress: 'Via Torrione, 8, Monte di Procida (NA)',
   defaultHours: 'Lun – Sabato: 08:30-14:00 – 15:00-18:00',
   googleMapsUrl: 'https://maps.app.goo.gl/tB77YvkPKmyfoaxh8',
+  facebookUrl: 'https://www.facebook.com/profile.php?id=100067342046365',
 
   // Endpoint Google Apps Script (/exec) per Upload Drive & Newsletter Gmail
   appsScriptUrl: 'https://script.google.com/macros/s/AKfycbzVH1OltRnNSP2BpfXqWaH3LY8nuLCJHj3oMMIz3NyAzMKqF1dVYLMlRabvpZ0MPyl_LA/exec',
