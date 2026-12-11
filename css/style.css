@@ -655,6 +655,20 @@ h1, h2, h3, .font-serif {
   background-color: var(--color-whatsapp-hover);
 }
 
+/* Pulsante Facebook (solo icona, blu classico) */
+.btn-facebook {
+  background-color: #1877F2;
+  color: #FFFFFF;
+  width: 40px;
+  padding-inline: 0;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.btn-facebook:hover:not(:disabled) {
+  background-color: #166FE5;
+}
+
 .btn-ghost {
   color: var(--text-secondary);
   padding-inline: 0.85rem;
