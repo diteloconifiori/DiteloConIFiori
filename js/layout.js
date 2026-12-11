@@ -49,6 +49,7 @@ function getCurrentPageKey() {
   const path = window.location.pathname.toLowerCase();
   if (path.includes('404')) return '404';
   if (path.includes('catalogo') || path.includes('dettaglio')) return 'catalogo';
+  if (path.includes('chi-siamo')) return 'chi-siamo';
   if (path.includes('contatti')) return 'contatti';
   return 'home';
 }
@@ -89,7 +90,7 @@ function renderHeader(settings) {
         <nav class="nav-links" aria-label="Navigazione principale">
           <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
           <a href="./catalogo.html" class="nav-link ${activePage === 'catalogo' ? 'active' : ''}">Catalogo</a>
-          <a href="./index.html#chi-siamo" class="nav-link">Chi Siamo</a>
+          <a href="./chi-siamo.html" class="nav-link ${activePage === 'chi-siamo' ? 'active' : ''}">Chi Siamo</a>
           <a href="./contatti.html" class="nav-link ${activePage === 'contatti' ? 'active' : ''}">Contatti</a>
         </nav>
 
@@ -133,7 +134,7 @@ function renderHeader(settings) {
       <nav class="mobile-drawer__links">
         <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./catalogo.html" class="nav-link ${activePage === 'catalogo' ? 'active' : ''}">Catalogo</a>
-        <a href="./index.html#chi-siamo" class="nav-link">Chi Siamo</a>
+        <a href="./chi-siamo.html" class="nav-link ${activePage === 'chi-siamo' ? 'active' : ''}">Chi Siamo</a>
         <a href="./contatti.html" class="nav-link ${activePage === 'contatti' ? 'active' : ''}">Contatti</a>
       </nav>
 
@@ -249,7 +250,7 @@ function renderFooter(settings) {
             <li><a href="./catalogo.html">Catalogo Completo</a></li>
             <li><a href="./catalogo.html?cat=omaggi-cimiteriali">Omaggi Cimiteriali</a></li>
             <li><a href="./catalogo.html?cat=omaggi-funebri">Omaggi Funebri</a></li>
-            <li><a href="./index.html#chi-siamo">Chi Siamo</a></li>
+            <li><a href="./chi-siamo.html">Chi Siamo</a></li>
             <li><a href="./index.html#mazzo-su-misura">Chiedi un Mazzo su Misura</a></li>
             <li><a href="./contatti.html">Dove Siamo e Consegne</a></li>
           </ul>
