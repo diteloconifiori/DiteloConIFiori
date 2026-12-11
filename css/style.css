@@ -177,6 +177,12 @@ h1, h2, h3, .font-serif {
   flex-shrink: 0;
 }
 
+.brand__icon img {
+  display: block;
+  width: 36px;
+  height: 36px;
+}
+
 .nav-actions {
   display: flex;
   align-items: center;

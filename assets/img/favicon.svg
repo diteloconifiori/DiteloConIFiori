@@ -1,36 +1,145 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100" fill="none" stroke="#1F3A2E" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Ditelo con i Fiori">
-  <rect width="100" height="100" fill="#FAF8F5" stroke="none" />
-  <!-- Petali posteriori (secondo livello) -->
-  <g transform="rotate(36 50 50)">
-    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" />
-    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(72 50 50)" />
-    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(144 50 50)" />
-    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(216 50 50)" />
-    <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="#FFFFFF" transform="rotate(288 50 50)" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="80 80 640 640" role="img" aria-label="Logo Ditelo con i fiori">
+  <defs>
+    <g id="petal-dark">
+      <path d="M -11,-55 C -19,-88 -25,-124 -12,-141 C -5,-149 5,-149 12,-141 C 25,-124 19,-88 11,-55 Z" fill="#1F3A2E" stroke="#1F3A2E" stroke-width="2.5" stroke-linejoin="round" />
+      <path d="M 0,-64 L 0,-131" stroke="#E6E1D8" stroke-width="2.2" stroke-linecap="round" />
+      <path d="M -5,-67 Q -9,-98 -7,-122" fill="none" stroke="#E6E1D8" stroke-width="1.8" stroke-linecap="round" />
+      <path d="M 5,-67 Q 9,-98 7,-122" fill="none" stroke="#E6E1D8" stroke-width="1.8" stroke-linecap="round" />
+    </g>
+
+    <g id="petal-light">
+      <path d="M -11,-55 C -19,-88 -25,-124 -12,-141 C -5,-149 5,-149 12,-141 C 25,-124 19,-88 11,-55 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="3" stroke-linejoin="round" />
+      <path d="M 0,-64 L 0,-131" stroke="#1F3A2E" stroke-width="2" stroke-linecap="round" />
+      <path d="M -5,-68 Q -8,-96 -6,-118" fill="none" stroke="#1F3A2E" stroke-width="1.5" stroke-linecap="round" />
+      <path d="M 5,-68 Q 8,-96 6,-118" fill="none" stroke="#1F3A2E" stroke-width="1.5" stroke-linecap="round" />
+    </g>
+
+    <g id="mini-blossom">
+      <g fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.2" stroke-linejoin="round">
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(0)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(45)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(90)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(135)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(180)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(225)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(270)" />
+        <ellipse cx="0" cy="-10" rx="4.2" ry="7.5" transform="rotate(315)" />
+      </g>
+      <circle cx="0" cy="0" r="4.5" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.2" />
+      <circle cx="0" cy="0" r="1.8" fill="#1F3A2E" />
+    </g>
+
+    <g id="wreath-segment">
+      <path d="M 18,-257 C 33,-280 58,-289 78,-281 C 64,-261 39,-252 18,-257 Z" fill="#1F3A2E" />
+
+      <path d="M 46,-253 Q 51,-234 52,-218" fill="none" stroke="#1F3A2E" stroke-width="3.2" stroke-linecap="round" />
+      <use href="#mini-blossom" transform="translate(52, -214)" />
+
+      <path d="M 79,-245 C 65,-225 44,-220 26,-227 C 41,-244 62,-249 79,-245 Z" fill="#1F3A2E" />
+
+      <path d="M 96,-239 L 107,-248" stroke="#1F3A2E" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 107,-248 C 127,-265 153,-266 170,-252 C 151,-239 125,-238 107,-248 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.8" stroke-linejoin="round" />
+      <path d="M 107,-248 C 127,-265 153,-266 170,-252 C 149,-250 126,-249 107,-248 Z" fill="#1F3A2E" />
+
+      <path d="M 124,-226 L 113,-211" stroke="#1F3A2E" stroke-width="3.2" stroke-linecap="round" />
+      <path d="M 113,-211 C 102,-206 96,-195 98,-184 C 109,-185 118,-194 113,-211 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.6" stroke-linejoin="round" />
+      <path d="M 113,-211 C 102,-206 96,-195 98,-184 C 103,-194 108,-202 113,-211 Z" fill="#1F3A2E" />
+
+      <path d="M 149,-210 L 172,-223" stroke="#1F3A2E" stroke-width="3.2" stroke-linecap="round" />
+      <g transform="translate(174, -224) rotate(54)">
+        <path d="M -3,-2 C -12,-10 -13,-21 -5,-24 C 0,-21 1,-10 -1,-2 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M 0,-2 C -5,-12 -4,-24 0,-27 C 4,-24 5,-12 0,-2 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M 3,-2 C 12,-10 13,-21 5,-24 C 0,-21 -1,-10 1,-2 Z" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="2.4" stroke-linejoin="round" />
+        <path d="M -5,0 Q 0,-5 5,0 L 2,4 L -2,4 Z" fill="#1F3A2E" />
+      </g>
+
+      <path d="M 164,-199 C 147,-182 127,-180 111,-189 C 127,-203 147,-205 164,-199 Z" fill="#1F3A2E" />
+    </g>
+  </defs>
+
+  <rect x="80" y="80" width="640" height="640" fill="#FAF8F5" />
+
+  <g transform="translate(400, 400)">
+    <circle cx="0" cy="0" r="258" fill="none" stroke="#1F3A2E" stroke-width="5" />
+    <use href="#wreath-segment" transform="rotate(0)" />
+    <use href="#wreath-segment" transform="rotate(45)" />
+    <use href="#wreath-segment" transform="rotate(90)" />
+    <use href="#wreath-segment" transform="rotate(135)" />
+    <use href="#wreath-segment" transform="rotate(180)" />
+    <use href="#wreath-segment" transform="rotate(225)" />
+    <use href="#wreath-segment" transform="rotate(270)" />
+    <use href="#wreath-segment" transform="rotate(315)" />
   </g>
-  <!-- Petali principali in primo piano + nervature -->
-  <g>
-    <g>
-      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
-      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-    </g>
-    <g transform="rotate(72 50 50)">
-      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
-      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-    </g>
-    <g transform="rotate(144 50 50)">
-      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
-      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-    </g>
-    <g transform="rotate(216 50 50)">
-      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
-      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-    </g>
-    <g transform="rotate(288 50 50)">
-      <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="#FFFFFF" />
-      <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
+
+  <g transform="translate(400, 400)">
+    <use href="#petal-dark" transform="rotate(0)" />
+    <use href="#petal-dark" transform="rotate(45)" />
+    <use href="#petal-dark" transform="rotate(90)" />
+    <use href="#petal-dark" transform="rotate(135)" />
+    <use href="#petal-dark" transform="rotate(180)" />
+    <use href="#petal-dark" transform="rotate(225)" />
+    <use href="#petal-dark" transform="rotate(270)" />
+    <use href="#petal-dark" transform="rotate(315)" />
+
+    <use href="#petal-light" transform="rotate(22.5)" />
+    <use href="#petal-light" transform="rotate(67.5)" />
+    <use href="#petal-light" transform="rotate(112.5)" />
+    <use href="#petal-light" transform="rotate(157.5)" />
+    <use href="#petal-light" transform="rotate(202.5)" />
+    <use href="#petal-light" transform="rotate(247.5)" />
+    <use href="#petal-light" transform="rotate(292.5)" />
+    <use href="#petal-light" transform="rotate(337.5)" />
+
+    <circle cx="0" cy="0" r="56" fill="#FAF8F5" stroke="#1F3A2E" stroke-width="3.5" />
+    <circle cx="0" cy="0" r="49" fill="#E6E1D8" stroke="#1F3A2E" stroke-width="3" />
+
+    <g fill="#1F3A2E">
+      <circle cx="0" cy="0" r="3.2" />
+
+      <circle cx="13" cy="0" r="2.8" />
+      <circle cx="9.2" cy="9.2" r="2.8" />
+      <circle cx="0" cy="13" r="2.8" />
+      <circle cx="-9.2" cy="9.2" r="2.8" />
+      <circle cx="-13" cy="0" r="2.8" />
+      <circle cx="-9.2" cy="-9.2" r="2.8" />
+      <circle cx="0" cy="-13" r="2.8" />
+      <circle cx="9.2" cy="-9.2" r="2.8" />
+
+      <circle cx="26" cy="0" r="2.8" />
+      <circle cx="23.4" cy="11.3" r="2.8" />
+      <circle cx="16.2" cy="20.3" r="2.8" />
+      <circle cx="5.8" cy="25.3" r="2.8" />
+      <circle cx="-5.8" cy="25.3" r="2.8" />
+      <circle cx="-16.2" cy="20.3" r="2.8" />
+      <circle cx="-23.4" cy="11.3" r="2.8" />
+      <circle cx="-26" cy="0" r="2.8" />
+      <circle cx="-23.4" cy="-11.3" r="2.8" />
+      <circle cx="-16.2" cy="-20.3" r="2.8" />
+      <circle cx="-5.8" cy="-25.3" r="2.8" />
+      <circle cx="5.8" cy="-25.3" r="2.8" />
+      <circle cx="16.2" cy="-20.3" r="2.8" />
+      <circle cx="23.4" cy="-11.3" r="2.8" />
+
+      <circle cx="38" cy="0" r="2.6" />
+      <circle cx="36.1" cy="11.7" r="2.6" />
+      <circle cx="30.7" cy="22.3" r="2.6" />
+      <circle cx="22.3" cy="30.7" r="2.6" />
+      <circle cx="11.7" cy="36.1" r="2.6" />
+      <circle cx="0" cy="38" r="2.6" />
+      <circle cx="-11.7" cy="36.1" r="2.6" />
+      <circle cx="-22.3" cy="30.7" r="2.6" />
+      <circle cx="-30.7" cy="22.3" r="2.6" />
+      <circle cx="-36.1" cy="11.7" r="2.6" />
+      <circle cx="-38" cy="0" r="2.6" />
+      <circle cx="-36.1" cy="-11.7" r="2.6" />
+      <circle cx="-30.7" cy="-22.3" r="2.6" />
+      <circle cx="-22.3" cy="-30.7" r="2.6" />
+      <circle cx="-11.7" cy="-36.1" r="2.6" />
+      <circle cx="0" cy="-38" r="2.6" />
+      <circle cx="11.7" cy="-36.1" r="2.6" />
+      <circle cx="22.3" cy="-30.7" r="2.6" />
+      <circle cx="30.7" cy="-22.3" r="2.6" />
+      <circle cx="36.1" cy="-11.7" r="2.6" />
     </g>
   </g>
-  <!-- Cerchio centrale -->
-  <circle cx="50" cy="50" r="12.5" fill="#FFFFFF" stroke-width="4.4" />
 </svg>

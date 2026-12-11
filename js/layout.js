@@ -39,45 +39,8 @@ const WHATSAPP_SVG = `
   </svg>
 `;
 
-const FLOWER_LOGO_SVG = `
-  <svg width="26" height="26" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-    <!-- Petali posteriori (secondo livello) -->
-    <g transform="rotate(36 50 50)">
-      <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="var(--bg-surface, #FFFFFF)" />
-      <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="var(--bg-surface, #FFFFFF)" transform="rotate(72 50 50)" />
-      <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="var(--bg-surface, #FFFFFF)" transform="rotate(144 50 50)" />
-      <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="var(--bg-surface, #FFFFFF)" transform="rotate(216 50 50)" />
-      <path d="M50 36 C36 22, 38 10, 50 6 C62 10, 64 22, 50 36 Z" fill="var(--bg-surface, #FFFFFF)" transform="rotate(288 50 50)" />
-    </g>
-
-    <!-- Petali principali in primo piano + nervature -->
-    <g>
-      <g>
-        <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="var(--bg-surface, #FFFFFF)" />
-        <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-      </g>
-      <g transform="rotate(72 50 50)">
-        <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="var(--bg-surface, #FFFFFF)" />
-        <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-      </g>
-      <g transform="rotate(144 50 50)">
-        <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="var(--bg-surface, #FFFFFF)" />
-        <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-      </g>
-      <g transform="rotate(216 50 50)">
-        <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="var(--bg-surface, #FFFFFF)" />
-        <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-      </g>
-      <g transform="rotate(288 50 50)">
-        <path d="M50 37 C34 22, 36 11, 50 7 C64 11, 66 22, 50 37 Z" fill="var(--bg-surface, #FFFFFF)" />
-        <path d="M47 36 L44 21 M53 36 L56 21" stroke-width="2.6" />
-      </g>
-    </g>
-
-    <!-- Cerchio centrale -->
-    <circle cx="50" cy="50" r="12.5" fill="var(--bg-surface, #FFFFFF)" stroke-width="4.4" />
-  </svg>
-`;
+// Logo del negozio (assets/img/logo.svg): usato in header e menu mobile
+const BRAND_LOGO_HTML = `<img src="./assets/img/logo.svg" alt="" width="36" height="36" />`;
 
 /**
  * Rileva la pagina attiva anche con clean URL (/catalogo, /contatti, /dettaglio).
@@ -119,7 +82,7 @@ function renderHeader(settings) {
     <header class="site-header">
       <div class="container navbar">
         <a href="./index.html" class="brand" aria-label="${escapeHtml(SITE_CONFIG.shopName)} - Home">
-          <span class="brand__icon">${FLOWER_LOGO_SVG}</span>
+          <span class="brand__icon">${BRAND_LOGO_HTML}</span>
           <span>${escapeHtml(SITE_CONFIG.shopName)}</span>
         </a>
 
@@ -155,7 +118,7 @@ function renderHeader(settings) {
     <aside class="mobile-drawer" id="mobile-drawer" aria-label="Menu mobile" aria-hidden="true">
       <div class="mobile-drawer__head">
         <span class="brand">
-          <span class="brand__icon">${FLOWER_LOGO_SVG}</span>
+          <span class="brand__icon">${BRAND_LOGO_HTML}</span>
           <span>${escapeHtml(SITE_CONFIG.shopName)}</span>
         </span>
         <button type="button" class="mobile-toggle" id="mobile-menu-close" aria-label="Chiudi menu">
