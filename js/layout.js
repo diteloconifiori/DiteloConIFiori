@@ -89,6 +89,7 @@ function renderHeader(settings) {
         <nav class="nav-links" aria-label="Navigazione principale">
           <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
           <a href="./catalogo.html" class="nav-link ${activePage === 'catalogo' ? 'active' : ''}">Catalogo</a>
+          <a href="./index.html#chi-siamo" class="nav-link">Chi Siamo</a>
           <a href="./contatti.html" class="nav-link ${activePage === 'contatti' ? 'active' : ''}">Contatti</a>
         </nav>
 
@@ -132,6 +133,7 @@ function renderHeader(settings) {
       <nav class="mobile-drawer__links">
         <a href="./index.html" class="nav-link ${activePage === 'home' ? 'active' : ''}">Home</a>
         <a href="./catalogo.html" class="nav-link ${activePage === 'catalogo' ? 'active' : ''}">Catalogo</a>
+        <a href="./index.html#chi-siamo" class="nav-link">Chi Siamo</a>
         <a href="./contatti.html" class="nav-link ${activePage === 'contatti' ? 'active' : ''}">Contatti</a>
       </nav>
 
@@ -241,6 +243,7 @@ function renderFooter(settings) {
             <li><a href="./catalogo.html">Catalogo Completo</a></li>
             <li><a href="./catalogo.html?cat=omaggi-cimiteriali">Omaggi Cimiteriali</a></li>
             <li><a href="./catalogo.html?cat=omaggi-funebri">Omaggi Funebri</a></li>
+            <li><a href="./index.html#chi-siamo">Chi Siamo</a></li>
             <li><a href="./index.html#mazzo-su-misura">Chiedi un Mazzo su Misura</a></li>
             <li><a href="./contatti.html">Dove Siamo e Consegne</a></li>
           </ul>
