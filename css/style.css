@@ -829,13 +829,14 @@ h1, h2, h3, .font-serif {
   }
 
   .product-card__actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     width: 100%;
   }
 
   .product-card__actions .btn {
-    flex: 1;
     min-width: 0;
-    padding: 0.5rem 0.35rem;
+    padding: 0.5rem 0.25rem;
     font-size: 0.75rem;
   }
 }
