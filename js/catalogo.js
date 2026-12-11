@@ -13,6 +13,7 @@ import {
 
 import { db } from './firebase-config.js';
 import { SITE_CONFIG } from './config.js';
+import { addToCart } from './cart.js';
 import {
   normalizeDriveUrl,
   attachAllImageFallbacks,
@@ -149,7 +150,10 @@ function renderFilteredProducts() {
             <p class="product-card__desc">${escapeHtml(item.descrizione || '')}</p>
             <div class="product-card__footer">
               <span class="product-card__price"><small>da </small>${formatPrice(item.prezzoBase)}</span>
-              <a href="./dettaglio.html?id=${encodeURIComponent(item.id)}" class="btn btn-outline btn-sm">Dettagli</a>
+              <div class="product-card__actions">
+                <button type="button" class="btn btn-primary btn-sm" data-add-cart="${escapeHtml(item.id)}">Aggiungi</button>
+                <a href="./dettaglio.html?id=${encodeURIComponent(item.id)}" class="btn btn-outline btn-sm">Dettagli</a>
+              </div>
             </div>
           </div>
         </article>
@@ -176,6 +180,21 @@ function setupCatalogControls() {
   searchInput?.addEventListener('input', (e) => {
     searchTerm = e.target.value;
     renderFilteredProducts();
+  });
+
+  // Aggiungi al carrello (prezzo base; la variante si sceglie nel dettaglio)
+  document.getElementById('catalogo-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-cart]');
+    if (!btn) return;
+    const item = allProducts.find((p) => p.id === btn.dataset.addCart);
+    if (item) {
+      addToCart({
+        id: item.id,
+        titolo: item.titolo,
+        prezzo: item.prezzoBase,
+        copertina: item.copertina
+      });
+    }
   });
 }
 

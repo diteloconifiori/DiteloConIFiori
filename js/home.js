@@ -19,6 +19,7 @@ import {
 
 import { db } from './firebase-config.js';
 import { SITE_CONFIG } from './config.js';
+import { addToCart } from './cart.js';
 import {
   normalizeDriveUrl,
   attachImageFallback,
@@ -30,6 +31,7 @@ import {
 } from './utils.js';
 
 let selectedCompressedImage = null;
+let featuredProductsById = {};
 
 const REQUEST_STATUS_LABELS = {
   in_attesa: 'In attesa di valutazione',
@@ -177,6 +179,10 @@ async function loadFeaturedProducts() {
       return;
     }
 
+    featuredProductsById = Object.fromEntries(
+      snap.docs.map((docSnap) => [docSnap.id, { id: docSnap.id, ...docSnap.data() }])
+    );
+
     const cardsHtml = snap.docs
       .map((docSnap) => {
         const item = docSnap.data();
@@ -198,7 +204,10 @@ async function loadFeaturedProducts() {
               <p class="product-card__desc">${escapeHtml(item.descrizione || '')}</p>
               <div class="product-card__footer">
                 <span class="product-card__price"><small>da </small>${formatPrice(item.prezzoBase)}</span>
-                <a href="./dettaglio.html?id=${encodeURIComponent(docSnap.id)}" class="btn btn-outline btn-sm">Dettagli</a>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn-primary btn-sm" data-add-cart="${escapeHtml(docSnap.id)}">Aggiungi</button>
+                  <a href="./dettaglio.html?id=${encodeURIComponent(docSnap.id)}" class="btn btn-outline btn-sm">Dettagli</a>
+                </div>
               </div>
             </div>
           </article>
@@ -407,6 +416,22 @@ function showFormFeedback(el, message, type) {
 
 document.addEventListener('DOMContentLoaded', () => {
   attachImageFallback(document.getElementById('hero-main-img'));
+
+  // Aggiungi al carrello dalle card in evidenza (prezzo base)
+  document.getElementById('featured-grid')?.addEventListener('click', (e) => {
+    const btn = e.target.closest('[data-add-cart]');
+    if (!btn) return;
+    const item = featuredProductsById[btn.dataset.addCart];
+    if (item) {
+      addToCart({
+        id: item.id,
+        titolo: item.titolo,
+        prezzo: item.prezzoBase,
+        copertina: item.copertina
+      });
+    }
+  });
+
   loadFeaturedProducts();
   setupPhotoUploadPreview();
   setupCustomBouquetForm();

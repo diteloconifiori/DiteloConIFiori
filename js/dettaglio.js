@@ -7,6 +7,7 @@ import { doc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase
 import { db } from './firebase-config.js';
 import { SITE_CONFIG } from './config.js';
 import { currentSiteSettings } from './layout.js';
+import { addToCart } from './cart.js';
 import {
   normalizeDriveUrl,
   attachImageFallback,
@@ -187,4 +188,18 @@ async function initProductDetail() {
 }
 
 document.addEventListener('siteSettingsReady', updateWhatsAppOrderLink);
-document.addEventListener('DOMContentLoaded', initProductDetail);
+document.addEventListener('DOMContentLoaded', () => {
+  initProductDetail();
+
+  // Aggiungi al carrello con la variante scelta (o prezzo base)
+  document.getElementById('detail-add-cart-btn')?.addEventListener('click', () => {
+    if (!productData) return;
+    addToCart({
+      id: productData.id,
+      titolo: productData.titolo,
+      variante: selectedVariant ? selectedVariant.nome : '',
+      prezzo: selectedVariant ? selectedVariant.prezzo : productData.prezzoBase,
+      copertina: productData.copertina
+    });
+  });
+});

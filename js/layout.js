@@ -19,6 +19,7 @@ import {
 import { db } from './firebase-config.js';
 import { SITE_CONFIG } from './config.js';
 import { buildWhatsAppUrl, escapeHtml, showToast } from './utils.js';
+import { getCartCount, initCart } from './cart.js';
 
 export let currentSiteSettings = {
   bannerAttivo: true,
@@ -129,6 +130,14 @@ function renderHeader(settings) {
         </nav>
 
         <div class="nav-actions">
+          <button type="button" class="cart-btn" id="cart-open-btn" aria-label="Apri carrello">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-btn__badge ${getCartCount() === 0 ? 'hidden' : ''}" data-cart-count>${getCartCount()}</span>
+          </button>
           <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp nav-wa-btn" aria-label="Scrivici su WhatsApp">
             ${WHATSAPP_SVG}
             <span class="nav-wa-btn__label">Scrivici su WhatsApp</span>
@@ -170,9 +179,25 @@ function renderHeader(settings) {
         </a>
       </div>
     </aside>
+
+    <div class="drawer-backdrop" id="cart-backdrop"></div>
+    <aside class="cart-drawer" id="cart-drawer" aria-label="Carrello" aria-hidden="true">
+      <div class="cart-drawer__head">
+        <strong>Il tuo carrello</strong>
+        <button type="button" class="cart-drawer__close" id="cart-close-btn" aria-label="Chiudi carrello">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <div class="cart-drawer__body" id="cart-drawer-body"></div>
+      <div class="cart-drawer__footer" id="cart-drawer-footer"></div>
+    </aside>
   `;
 
   setupMobileDrawer();
+  initCart({ getWhatsAppNumber: () => currentSiteSettings.whatsappNumero });
 }
 
 function setupMobileDrawer() {

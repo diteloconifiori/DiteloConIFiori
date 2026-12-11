@@ -167,4 +167,12 @@
     width: 100%;
     text-align: center;
   }
+
+  .catalog-grid .product-card__actions {
+    width: 100%;
+  }
+
+  .catalog-grid .product-card__actions .btn {
+    flex: 1;
+  }
 }
