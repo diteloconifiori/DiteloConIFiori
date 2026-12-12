@@ -24,7 +24,7 @@ export const SITE_CONFIG = {
 
   // Asset Locali
   placeholderImg: './assets/img/placeholder.jpg',
-  heroImg: './assets/img/hero-shop.jpg',
+  heroImg: './assets/img/hero-shop.svg?v=20261212',
 
   // Categorie Catalogo (chiave Firestore -> Etichetta UI)
   categories: {
