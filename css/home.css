@@ -30,10 +30,17 @@
   background: linear-gradient(
     90deg,
     rgba(250, 248, 245, 0.97) 0%,
-    rgba(250, 248, 245, 0.92) 45%,
-    rgba(250, 248, 245, 0.55) 75%,
-    rgba(250, 248, 245, 0.25) 100%
+    rgba(250, 248, 245, 0.90) 38%,
+    rgba(250, 248, 245, 0.45) 68%,
+    rgba(250, 248, 245, 0.20) 100%
   );
+}
+
+/* Desktop: foto spostata a destra così padre e figlio restano fuori dal testo */
+@media (min-width: 769px) {
+  .hero__bg {
+    transform: scale(1.25) translateX(8%);
+  }
 }
 
 .hero__inner {
