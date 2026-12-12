@@ -39,7 +39,7 @@
 /* Desktop: foto spostata a destra così padre e figlio restano fuori dal testo */
 @media (min-width: 769px) {
   .hero__bg {
-    transform: scale(1.25) translateX(8%);
+    transform: scale(1.12) translateX(5%);
   }
 }
 
